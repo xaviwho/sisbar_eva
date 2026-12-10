@@ -113,33 +113,10 @@ couplings and marker states reflect lineage. We ask four questions:
 
 Our contributions are as follows.
 \begin{enumerate}
-\item A lineage-grounded test of OT couplings across three transitions of human neural
-differentiation. Balanced and unbalanced entropic OT over an entropy grid are compared
-with kNN and independent couplings against measured sister links. Chance levels are
-analytic and all settings were fixed before any result was computed. OT recovers shared ancestry above chance
-(AUROC \rqOneAUROCMinT--\rqOneAUROCMaxT; \rqOneEnrMinT--\rqOneEnrMaxT{} times chance mass)
-and the clonal fate composition of most early clusters. Yet at most \rqOneMassPctMaxT\% of
-a cell's mass reaches its sisters, its partners are about as close to them as nearest
-neighbours, and its ranking advantage over distance comes from the transport constraint.
-The same protocol applied to haematopoietic lineage tracing shows stronger recovery, so the
-gap is system-dependent.
-\item Evidence that a two-score marker state limits what lineage can add to forecasting.
-With exact sister pairs, models beat the constant baseline by only
-\rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error, inside an equivalence margin
-fixed in advance, and no model beat the random forest. A 30-component transcriptomic input
-exceeded the margin at II$\to$III, and only there did sister pairs forecast better than OT
-pairs. Marker states predict fate above
-chance (macro-AUROC \rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT) but well below the
-transcriptomic representation (\rqThreeAUCPCMinT--\rqThreeAUCPCMaxT).
-\item A quantification of what pairing error costs a perturbation model. If OT's measured
-lineage mismatch (\rqFourMeasMin--\rqFourMeasMax) meant random partners, per-cell effect
-estimates would be as poor as under random pairing. Partners chosen by OT or nearest
-neighbours in expression space, however, keep per-cell error low, so lineage mismatch alone
-does not determine the cost; partner distance in state does.
-\item A reproducible protocol and checklist. The protocol uses
-clone-level splits, training-only representation fitting and an analysis plan time-stamped
-before any result, and generates every reported number from saved outputs. Its lessons
-are condensed into a checklist for evaluating couplings and marker states against lineage.
+\item A pre-specified, lineage-grounded protocol for evaluating cell-to-cell couplings across three transitions of human neural differentiation, comparing balanced and unbalanced OT with kNN and independent baselines against barcode-defined sister links.
+\item A lineage-grounded evaluation of marker-state forecasting and fate prediction, comparing forecasts trained on true sister pairs with those trained on inferred pairs and assessing marker-based features against a transcriptomic representation.
+\item A simulation-based evaluation of how pairing error affects perturbation-effect estimates, comparing OT- and nearest-neighbour-selected partners with random mismatches.
+\item A reproducible evaluation workflow with clone-level splits, training-only representation fitting, a time-stamped analysis plan, and a checklist for assessing couplings and marker states against lineage.
 \end{enumerate}
 
 % Section~\ref{sec:related} reviews related work, Section~\ref{sec:methods} describes the data
