@@ -328,7 +328,7 @@ Transition & Replicate & Clones & Enrichment & AUROC & Top-10 (\%) & Enrichment 
 def fig1():
     """Overview schematic (no result values): lineage ground truth and analysis flow."""
     from matplotlib.patches import Circle, FancyBboxPatch, FancyArrowPatch
-    W, H, YB = COL2, 2.90, 0.10  # drawing coordinates in inches; bottom YB cropped
+    W, H, YB = COL2, 3.08, 0.10  # drawing coordinates in inches; bottom YB cropped
     fig = plt.figure(figsize=(W, H - YB))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W); ax.set_ylim(YB, H); ax.axis("off")
@@ -362,8 +362,11 @@ def fig1():
             ax.text(x + w / 2, y, lab, ha="center", va="center", fontsize=5.6, color=c)
             x += w + 0.06
 
+    def line(xs, ys, color=INK, lw=0.8):
+        ax.plot(xs, ys, color=color, lw=lw, solid_capstyle="butt", solid_joinstyle="miter")
+
     # ---- (a) lineage ground truth; o = vertical offset of the drawing below the panel title
-    o = 0.12
+    o = 0.26
     ax.text(0.04, H - 0.06, "a", fontsize=9, fontweight="bold", va="top")
     ax.text(1.0, H - 0.08, "Lineage ground truth", ha="center", va="top", fontsize=7, fontweight="bold")
     cell(0.65, 2.30 + o, C1, 0.08); cell(1.35, 2.30 + o, C2, 0.08)
@@ -373,7 +376,7 @@ def fig1():
         for dx in (-0.21, -0.07, 0.07, 0.21):
             cell(xc + dx, 1.90 + o, c, 0.055)
     ax.text(1.0, 2.09 + o, "3–4 divisions", ha="center", va="center", fontsize=5.8, color=INK2)
-    ax.plot([1.0, 1.0], [1.70 + o, 0.62 + o], color=INK2, lw=0.6, ls=(0, (2, 2)))
+    ax.plot([1.0, 1.0], [1.70 + o, 0.68 + o], color=INK2, lw=0.6, ls=(0, (2, 2)))
     ax.text(1.0, 1.72 + o, "split", ha="center", va="bottom", fontsize=5.8, color=INK2,
             bbox=dict(fc="white", ec="none", pad=0.5))
     for x0, lab in ((0.12, "profiled at $t$"), (1.08, "profiled at $t{+}1$")):
@@ -386,45 +389,79 @@ def fig1():
         cell(x, y + o, c, later=True)
     arrow((0.40, 1.16 + o), (1.23, 1.17 + o), color=C1, lw=0.7, cs="arc3,rad=-0.25")
     ax.text(0.82, 1.38 + o, "sisters", ha="center", va="bottom", fontsize=5.8, color=C1)
-    ax.text(1.0, 0.55 + o, "I→II, II→III, III→IV\n3 biological replicates each", ha="center", va="top",
+    # bracket under both halves: sister links span stage t and t+1; it leads to (b)'s Sister links
+    yk = 0.60 + o
+    line([0.12, 0.12, 1.97], [yk + 0.05, yk, yk], color=C_TRUE, lw=1.0)
+    line([1.88, 1.88], [yk, yk + 0.05], color=C_TRUE, lw=1.0)
+    ax.text(0.20, yk - 0.03, "barcode pairs across stages", ha="left", va="top", fontsize=5.8, color=C_TRUE)
+    ax.text(1.0, yk - 0.17, "I→II, II→III, III→IV\n3 biological replicates each", ha="center", va="top",
             fontsize=6, color=INK2, linespacing=1.3)
 
     # ---- (b) analysis flow
-    # Inputs on top; the four RQs below, one row per assumption tested. Chips in each RQ box
-    # mark which inputs it uses. The only dependency between questions is RQ1 -> RQ4.
-    X0, X1 = 2.25, 7.10
+    # Inputs on top feed the four RQs through a bus and two side rails. RQs sit in one row per
+    # assumption tested; chips mark the inputs each uses. RQ1 -> RQ4 is the only dependency
+    # between questions; all four feed the synthesis (checklist).
+    xL, xR = 2.20, 7.10            # rails
+    X0, X1 = 2.32, 6.98            # RQ boxes
     ax.text(2.05, H - 0.06, "b", fontsize=9, fontweight="bold", va="top")
     SIS, EXP, CPL = ("sisters", C_TRUE), ("expression", INK2), ("$W$", C_OT)
-    yi0, yi1 = 2.30, 2.84
-    box(X0, yi0, 3.55, yi1, "Sister links", "shared barcode across\nconsecutive stages", ec=C_TRUE, lw=1.0)
-    box(3.75, yi0, 5.30, yi1, "Expression space", "2,000 HVGs, 30 PCs;\nmarker scores Pg, D", ec=INK2, lw=1.0)
-    box(5.50, yi0, X1, yi1, "Couplings $W$", "entropic OT (balanced, unbalanced),\nkNN, independent",
+    yi0, yi1 = 2.50, 3.02
+    xin = [(X0, 3.58), (3.78, 5.30), (5.50, X1)]
+    box(xin[0][0], yi0, xin[0][1], yi1, "Sister links", "shared barcode across\nconsecutive stages",
+        ec=C_TRUE, lw=1.0)
+    box(xin[1][0], yi0, xin[1][1], yi1, "Expression space", "2,000 HVGs, 30 PCs;\nmarker scores Pg, D",
+        ec=INK2, lw=1.0)
+    box(xin[2][0], yi0, xin[2][1], yi1, "Couplings $W$", "entropic OT (balanced, unbalanced),\nkNN, independent",
         ec=C_OT, lw=1.0)
-    arrow((5.30, 2.57), (5.50, 2.57))
-    arrow((1.92, 1.62 + o), (X0, 2.45), color=C_TRUE, lw=1.0, cs="arc3,rad=-0.25")  # (a) -> sister links
-    xl0, xl1, xr0, xr1 = X0, 4.40, 4.95, X1
+    arrow((5.30, 2.76), (5.50, 2.76))
+    # (a) bracket -> up the gutter -> into Sister links
+    line([1.97, 1.97], [yk, 2.76], color=C_TRUE, lw=1.0)
+    arrow((1.97, 2.76), (X0, 2.76), color=C_TRUE, lw=1.0)
+    # bus under the inputs, then down both rails
+    yb = 2.38
+    for a, b in xin:
+        line([(a + b) / 2, (a + b) / 2], [yi0, yb])
+    line([xL, xR], [yb, yb])
     rows = [  # (row label, y0, y1, left RQ, right RQ)
-        ("Assumption 1: couplings link cells to their descendants", 1.40, 2.06,
+        ("Assumption 1: couplings link cells to their descendants", 1.55, 2.20,
          ("RQ1 Coupling recovery", "own-clone mass vs chance, AUROC,\npartner error, fate agreement", [SIS, CPL]),
          ("RQ4 Mismatch cost", "simulated perturbation effect;\nper-cell RMSE and bias", [EXP, CPL])),
-        ("Assumption 2: marker states capture fate", 0.52, 1.18,
+        ("Assumption 2: marker states capture fate", 0.71, 1.37,
          ("RQ2 Forecasting", "train on true, OT or independent pairs;\ntest on held-out true pairs", [SIS, EXP, CPL]),
          ("RQ3 Fate prediction", "(P, D), (Pg, D), 30 PCs or fate axis\n$\\to$ clone's later fate", [SIS, EXP])),
     ]
+    xl1, xr0 = 4.40, 4.90
+    ymid = [(y0 + y1) / 2 for _, y0, y1, _, _ in rows]
+    line([xL, xL], [yb, ymid[1]]); line([xR, xR], [yb, ymid[1]])
+    for ym in ymid:
+        arrow((xL, ym), (X0, ym)); arrow((xR, ym), (X1, ym))
     for lab, y0, y1, left, right in rows:
-        ax.text(X0, y1 + 0.06, lab, ha="left", va="bottom", fontsize=6, style="italic", color=INK2)
-        for (x0, x1), (t, b, used) in (((xl0, xl1), left), ((xr0, xr1), right)):
+        ax.text(X0 + 0.02, y1 + 0.04, lab, ha="left", va="bottom", fontsize=6, style="italic", color=INK2)
+        for (x0, x1), (t, b, used) in (((X0, xl1), left), ((xr0, X1), right)):
             box(x0, y0, x1, y1, t, b, ts=6.6, bs=6.0)
             chips(x0 + 0.10, y0 + 0.10, used)
-    # RQ1 -> RQ4: the measured mismatch rate and the OT/kNN partner choice
-    arrow((xl1, 1.73), (xr0, 1.73), color=C_OT, lw=1.0)
-    ax.text((xl1 + xr0) / 2, 1.77, "mismatch\nrate $m$", ha="center", va="bottom", fontsize=5.6,
+    # RQ1 -> RQ4: the measured mismatch rate
+    arrow((xl1, ymid[0] + 0.06), (xr0, ymid[0] + 0.06), color=C_OT, lw=1.0)
+    ax.text((xl1 + xr0) / 2, ymid[0] + 0.10, "mismatch\nrate $m$", ha="center", va="bottom", fontsize=5.6,
             color=C_OT, linespacing=1.1)
+    # all four results -> synthesis; row-1 results drop through the central gutter
+    ys0, ys1 = 0.41, 0.60
+    xc = (xl1 + xr0) / 2
+    yj = rows[0][1] - 0.06
+    line([xl1 - 0.12, xl1 - 0.12, xc], [rows[0][1], yj, yj], color=INK)
+    line([xr0 + 0.12, xr0 + 0.12, xc], [rows[0][1], yj, yj], color=INK)
+    arrow((xc, yj), (xc, ys1), color=INK)
+    for x0, x1 in ((X0, xl1), (xr0, X1)):
+        arrow(((x0 + x1) / 2, rows[1][1]), ((x0 + x1) / 2, ys1), color=INK)
+    ax.add_patch(FancyBboxPatch((X0, ys0), X1 - X0, ys1 - ys0, boxstyle="round,pad=0,rounding_size=0.04",
+                                ec=INK, fc="white", lw=1.0))
+    ax.text((X0 + X1) / 2, (ys0 + ys1) / 2, "Synthesis: checklist for evaluating couplings and marker "
+            "states against lineage (Discussion)", ha="center", va="center", fontsize=6.3, fontweight="bold")
     # protocol strip
-    ax.add_patch(FancyBboxPatch((X0, 0.16), X1 - X0, 0.24, boxstyle="round,pad=0,rounding_size=0.04",
+    ax.add_patch(FancyBboxPatch((X0, 0.14), X1 - X0, 0.22, boxstyle="round,pad=0,rounding_size=0.04",
                                 ec="none", fc=BAND))
-    ax.text((X0 + X1) / 2, 0.28, "Protocol: clone-level splits (70/15/15)  ·  training-only scaling and PCA  ·  "
-            "20 seeds  ·  paired intervals, Holm  ·  $\\delta$ fixed in advance",
+    ax.text((X0 + X1) / 2, 0.25, "Protocol: clone-level splits (70/15/15)  ·  training-only "
+            "scaling and PCA  ·  20 seeds  ·  paired intervals, Holm  ·  $\\delta$ fixed in advance",
             ha="center", va="center", fontsize=6)
     save(fig, "fig1_overview.pdf")
 
