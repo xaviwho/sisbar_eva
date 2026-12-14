@@ -37,7 +37,7 @@ Engineering and the Department of Biochemistry, Laurentian University, Sudbury,
 ON P3E~2C6, Canada.}}
 
 \markboth{IEEE/ACM Transactions on Computational Biology and Bioinformatics}%
-{Kanu \MakeLowercase{\textit{et al.}}: Lineage-Grounded Evaluation of Couplings and Marker States}
+{Kanu \MakeLowercase{\textit{et al.}}: Evaluating Couplings and Marker States Against Clonal Lineage}
 
 \IEEEtitleabstractindextext{%
 \begin{abstract}
@@ -48,14 +48,14 @@ lineage, using sister cells that share an ancestor three to four divisions back 
 ground truth. In split-barcoding data spanning three transitions of human neural
 differentiation, entropic OT ranked a cell's
 sisters above chance (AUROC \rqOneAUROCMinT--\rqOneAUROCMaxT) and recovered the clonal
-fate composition of most early progenitor clusters. Yet at most \rqOneMassPctMaxT\% of a
+fate composition of \fateNBetterAll{} of \fateNClustersAll{} early clusters. Yet at most \rqOneMassPctMaxT\% of a
 cell's transported mass reached its sisters. Its partners lay about halfway between a
 sister and a random cell at two transitions and as far as a random cell at the third,
 similar to nearest-neighbour partners. In haematopoietic lineage-tracing
 data the same protocol found stronger recovery (AUROC \larryAUROCA--\larryAUROCB), so the
 gap depends on the system. With exact sister pairs, forecasts of a two-score marker state
 beat a constant baseline by only \rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error,
-inside an equivalence margin fixed in advance; a transcriptomic input exceeded the margin
+inside an equivalence margin fixed in advance. A transcriptomic input exceeded the margin
 at one of three transitions. Marker states predicted clonal fate above chance (macro-AUROC
 \rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT) but below a transcriptomic representation
 (\rqThreeAUCPCMinT--\rqThreeAUCPCMaxT). In a perturbation simulation, random wrong partners
@@ -86,9 +86,8 @@ then used to fit trajectory, forecasting and perturbation-response models. Many 
 models also compress a cell into a few marker-based scores, for example a progenitor score
 and a dopaminergic score, and treat that low-dimensional state as what determines fate.
 
-Two assumptions are thus built into this workflow. First, that an inferred coupling links a
-cell to its true descendants. Second, that a marker state captures the information that
-decides a cell's fate. Neither is usually tested, because snapshot data contain no ground
+This workflow rests on two assumptions: that an inferred coupling links a cell to its true
+descendants, and that a marker state captures the information that decides its fate. Neither is usually tested, because snapshot data contain no ground
 truth for either. In earlier work we defined a two-score marker state for dopaminergic
 differentiation and forecast it across stages from population-level pseudo-trajectories,
 in which cells are sampled independently at each stage~\cite{Kanu_ICUFN2026}. We then
@@ -125,31 +124,22 @@ Our contributions are as follows.
 \label{tab:abbreviations}
 \footnotesize
 \renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}p{0.22\columnwidth}p{0.70\columnwidth}@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.125\columnwidth}>{\raggedright\arraybackslash}p{0.335\columnwidth}>{\raggedright\arraybackslash}p{0.12\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}@{}}
 \toprule
-Abbreviation & Meaning \\
+Abbr. & Meaning & Abbr. & Meaning \\
 \midrule
-AUROC & Area under the receiver operating characteristic curve \\
-CI & Confidence interval \\
-CP10k & Counts per 10{,}000 (normalisation) \\
-CV & Cross-validation \\
-D & Dopaminergic marker-panel score (interpreted here as floor-plate/ventral-midbrain identity) \\
-GEO & Gene Expression Omnibus \\
-HVG & Highly variable gene \\
-KL & Kullback--Leibler divergence \\
-kNN & $k$-nearest neighbours \\
-LDA & Linear discriminant analysis \\
-MAE & Mean absolute error \\
-OT & Optimal transport \\
-PC & Principal component \\
-Pg & Progenitor marker-panel score \\
-POT & Python Optimal Transport \\
-RQ & Research question \\
-RMSE & Root mean squared error \\
-RNA & Ribonucleic acid \\
-SISBAR & Single-cell split barcoding \\
-TVD & Total-variation distance \\
-UMI & Unique molecular identifier \\
+AUROC & Area under the receiver operating characteristic curve & OT & Optimal transport \\
+CI & Confidence interval & PC & Principal component \\
+CP10k & Counts per 10{,}000 & Pg & Progenitor panel score \\
+CV & Cross-validation & POT & Python Optimal Transport \\
+D & Dopaminergic panel score (here floor-plate/ventral-midbrain identity) & RQ & Research question \\
+GEO & Gene Expression Omnibus & RMSE & Root mean squared error \\
+HVG & Highly variable gene & RNA & Ribonucleic acid \\
+KL & Kullback--Leibler divergence & SISBAR & Single-cell split barcoding \\
+kNN & $k$-nearest neighbours & TVD & Total-variation distance \\
+LDA & Linear discriminant analysis & UMI & Unique molecular identifier \\
+MAE & Mean absolute error &  &  \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -171,7 +161,7 @@ we evaluate. Trajectory-inference methods have been benchmarked extensively, but
 reference trajectories rather than measured lineage~\cite{Saelens_2019}.
 
 Entropic regularisation makes transport couplings between time points
-tractable~\cite{Cuturi_2013}; they have been used to infer developmental
+tractable~\cite{Cuturi_2013}. Such couplings have been used to infer developmental
 trajectories~\cite{Schiebinger_2019}, and unbalanced formulations allow for proliferation and
 death~\cite{Chizat_2018}. CellRank~2 turns transport and other kernels into fate
 probabilities~\cite{Weiler_2024}, and moscot and moslin scale transport across time and can
@@ -195,27 +185,26 @@ clones.
 
 % ---------------------------------------------------------------------------
 \section{Methods}\label{sec:methods}
-All settings were fixed in a written analysis plan, committed to the public code
-repository before any result was computed (Section~\ref{sec:stats}). Two later changes,
-both made before the analyses they affect, are recorded there with dates: a memory-efficient
-solver for one robustness job, and the tie-break rule for fate labels. Exploratory analyses were later added in two rounds (Section~\ref{sec:m_post}). Their settings were
-fixed in further dated entries before any of them was run; two were reduced in size to fit
-the available computing, also before they were run. They are labelled as post-review
-additions and reported in Tables~S6--S21. Fig.~\ref{fig:overview} summarises the data and
-the analysis flow, and Table~\ref{tab:methods} lists the settings.
+All settings were fixed in an analysis plan committed to the public code repository before
+any result was computed (Section~\ref{sec:stats}). Two later changes, both made before the
+analyses they affect, are dated there: a memory-efficient solver for one robustness job and
+the tie-break rule for fate labels. Exploratory analyses were added later in two rounds
+(Section~\ref{sec:m_post}, Tables~S6--S21). Their settings, including two size reductions
+needed to fit the available computing, were also fixed in dated entries before they ran.
+They are marked as post-review in the text. Fig.~\ref{fig:overview} summarises the data and
+analysis flow, and Table~\ref{tab:methods} lists the settings.
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
 \caption{Study overview. (a) Lineage ground truth: barcoded progenitors divide three to four
 times, the culture is split, and one half is profiled at stage $t$ and the other at $t{+}1$, so
-a shared barcode links sister cells across the transition. (b) Analysis flow. Couplings
-between consecutive stages are computed in one expression space and scored against the
-sister links (RQ1). The same cells are used to forecast the sister's later marker state from
-true, OT or independent training pairs (RQ2), to predict a clone's later fate from four
-representations of its early cell (RQ3), and to propagate the mismatch rate measured in RQ1
-into a simulated perturbation estimate (RQ4). All analyses share the protocol in the bottom
-strip.}
+a shared barcode links sister cells across the transition. (b) Analysis flow. Three inputs
+(top) feed four questions, grouped by the assumption they test; the chips in each box mark
+the inputs it uses. RQ1--RQ3 are run independently on the same cells. The only dependency
+is RQ1$\to$RQ4: the mismatch rate measured in RQ1 sets the pairing error simulated in RQ4,
+and nothing flows back. All four results feed the checklist in Table~\ref{tab:checklist},
+and all share the protocol in the bottom strip.}
 \label{fig:overview}
 \end{figure*}
 
@@ -230,18 +219,17 @@ II$\to$III and III$\to$IV. A barcode seen in both halves links \emph{sister} cel
 cell observed twice, and this shared ancestry is our ground truth. No clone spans three
 stages, so every analysis concerns a single transition.
 
-Each experiment has three biological replicates, which are separate differentiations, so
-each transition rests on one experiment and three replicates (GEO GSE207921 and GSE221592;
-\nLibraries{} libraries,
-\nBarcodes{} barcodes). Every cell in the authors' barcode-to-cell table
+Each experiment has three biological replicates (separate differentiations), deposited as
+\nLibraries{} libraries with \nBarcodes{} cell barcodes in GEO (GSE207921 and GSE221592;
+see Data and Code Availability). Every cell in the authors' barcode-to-cell table
 (\nCloneTableCells{} cells) was found in the library predicted by its barcode suffix.
 Stage-IV barcodes lack this suffix, so we take the replicate from the viral barcode. This
 also resolves \nStageIVCollisions{} cell barcodes shared between stage-IV libraries. In
-experiment~3 the GEO sample names swap replicates~2 and~3 relative to the viral barcodes;
-we use the viral-barcode replicate throughout.
+experiment~3 the GEO sample names swap replicates~2 and~3 relative to the viral barcodes.
+We use the viral-barcode replicate throughout.
 
-A clone is the exact set of viral barcodes on a cell, within one experiment and replicate;
-\pctMultiBarcode\% of cells carry more than one barcode. This definition reproduces the
+A clone is the exact set of viral barcodes on a cell, within one experiment and replicate
+(\pctMultiBarcode\% of cells carry more than one barcode). This definition reproduces the
 published cross-stage counts for I$\to$II and II$\to$III exactly (Table~\ref{tab:data_counts}).
 For III$\to$IV it gives \nExpThreeClones{} clones and \nExpThreeCells{} cells, against
 \nExpThreePubClones{} and \nExpThreePubCells{} published (\pctExpThreeCloneGap\% and
@@ -315,7 +303,7 @@ with $\operatorname{LSE}$ the log-sum-exp, until the column-marginal error
 $\|\boldsymbol{\pi}^{\top}\mathbf{1}-\mathbf{b}\|_2$ falls below $10^{-6}$
 (POT~\cite{Flamary_2021}). The grid $\varepsilon\in\{0.005,0.01,0.05,0.1\}$ is solved from
 large to small. Each solve is warm-started from the previous potentials scaled by
-$\varepsilon_{\mathrm{prev}}/\varepsilon$; this changes speed, not the solution.
+$\varepsilon_{\mathrm{prev}}/\varepsilon$, which changes speed but not the solution.
 
 \emph{Unbalanced OT}~\cite{Chizat_2018} allows for proliferation and death between stages
 by replacing the marginal constraints with KL penalties:
@@ -333,7 +321,7 @@ Two reference couplings are used. The \emph{kNN coupling}
 $\pi_{ij}=k^{-1}\mathbb{1}[\,j\in\mathcal{N}_k(i)\,]$ spreads each early cell's mass over its
 $k=10$ nearest later cells. The \emph{independent coupling} $\pi_{ij}=1/(n_0n_1)$ is the
 chance reference. The coupling used in RQ2 and RQ4 was fixed in advance as balanced OT with
-$\varepsilon=0.05$; no setting was chosen by its recovery.
+$\varepsilon=0.05$. No setting was chosen by its recovery.
 
 For the uncapped robustness job, which exceeded memory with POT, the same updates and
 stopping rule were evaluated over blocks of 1{,}024 rows with a streaming log-sum-exp,
@@ -377,7 +365,7 @@ A panel score is the mean of (\ref{eq:lognorm}) over the panel's genes,
 $\bar{x}_{\mathcal{G}}(i)=|\mathcal{G}|^{-1}\sum_{g\in\mathcal{G}}x_{ig}$. The state is
 $\mathbf{y}=(\mathrm{Pg},\mathrm{D})$. Pg uses the progenitor panel \{SOX2, NES, HES1, HES5,
 VIM\}, because pluripotency genes other than SOX2 are silent from day~13. D uses the
-dopaminergic panel of~\cite{Kanu_ICUFN2026,Kanu_TCBB}, \{TH, DDC, SLC6A3, DRD2, LMX1A, FOXA2\}; it is carried here by FOXA2, DDC and LMX1A,
+dopaminergic panel of~\cite{Kanu_ICUFN2026,Kanu_TCBB}, \{TH, DDC, SLC6A3, DRD2, LMX1A, FOXA2\}. Here it is carried by FOXA2, DDC and LMX1A,
 so we read it as a floor-plate/ventral-midbrain identity score. Each component is min--max
 scaled with bounds from training pairs only and clipped to $[0,1]$.
 
@@ -411,8 +399,7 @@ validation clones.
 The Transformer has 4 layers, width 128, 8 heads, feed-forward width 512, dropout 0.1, and
 is trained with Adam at learning rate $10^{-3}$. Its input is a single token, and attention
 over one token returns that token's value, so here it acts as a deep feed-forward network.
-Under independent
-pairing the target is independent of the input, so the constant median is MAE-optimal
+Under independent pairing the target is independent of the input, so the constant median is MAE-optimal
 (Proposition~1 of~\cite{Kanu_TCBB}). This makes independent pairing a negative control.
 
 \subsection{Fate prediction }\label{sec:m_rq3}
@@ -442,9 +429,9 @@ $C=1$):
 P(y=k\mid\mathbf{h})=\frac{\exp(\boldsymbol{\beta}_k^{\top}\mathbf{h}+\beta_{k0})}{\sum_{k'}\exp(\boldsymbol{\beta}_{k'}^{\top}\mathbf{h}+\beta_{k'0})},
 \end{equation}
 so only the representation differs. A clone's prediction is the mean probability over its
-early cells. Clones are split 70/15/15, stratified by replicate, over 20 seeds; nothing is
+early cells. Clones are split 70/15/15, stratified by replicate, over 20 seeds. Nothing is
 tuned, so the validation part is unused. The primary metric is macro one-vs-rest AUROC
-(chance 0.5); balanced accuracy is secondary (chance $1/K$). For the descriptive dopaminergic
+(chance 0.5), and balanced accuracy is secondary (chance $1/K$). For the descriptive dopaminergic
 analysis, the discriminant axis is fitted on all III$\to$IV clones without a split.
 
 \subsection{Pair-mismatch simulation }\label{sec:m_rq4}
@@ -455,7 +442,7 @@ $\tilde{z}_i$:
 \begin{equation}
 e_i=0.5+0.25\,\tilde{z}_i,\qquad T_{ig}=L_{ig}+e_i\quad(g\in\mathcal{G}).
 \end{equation}
-A pairing $\sigma$ sets $\sigma(i)=i$ with probability $1-m$; otherwise $\sigma(i)$ is drawn
+A pairing $\sigma$ sets $\sigma(i)=i$ with probability $1-m$ and otherwise draws $\sigma(i)$
 uniformly from the other cells. The per-cell effect estimate decomposes as
 \begin{equation}
 \hat{e}_i=\frac{1}{|\mathcal{G}|}\sum_{g\in\mathcal{G}}\bigl(T_{ig}-L_{\sigma(i)g}\bigr)
@@ -484,26 +471,26 @@ where $\bar D_{\mathrm{sis}}$ is the mean distance between two sisters of the sa
 independent coupling. $R=0$ means partners as close as a sister, $R=1$ as far as a random
 later cell. We also report the effective number of partners $\exp H(\mathbf{w}_i)$.
 
-Further post-review analyses are specified in the supplementary methods: proximity
-baselines (kNN with $k\in\{5,10,20,50\}$, a row-normalised Gaussian kernel that ranks by
-distance alone, mutual nearest neighbours, and average precision); RQ4 with structured
-partners, in which treated cells from one random half of the stage-III cells are paired
-with controls from the other half at random, through kNN or OT rows, or by row averages;
-four RQ2 training-target designs (sampled or row-averaged targets, with or without
-restriction to training clones); other expression spaces and growth-informed OT with a
-cell-cycle prior~\cite{Tirosh_2016}; leave-one-clone-out accuracy of the label transfer and
-paired clone-bootstrap intervals for fate differences; CellRank~2 fate probabilities from
-the same OT plan~\cite{Weiler_2024}; and a second lineage dataset, LARRY in vitro
-haematopoiesis~\cite{Weinreb_2020}, analysed with the RQ1 protocol in three
-clone-subsample pools per transition, which are not biological replicates.
+The supplementary methods specify the other post-review analyses. Proximity baselines are
+kNN with $k\in\{5,10,20,50\}$, a row-normalised Gaussian kernel that ranks by distance
+alone, mutual nearest neighbours and average precision. In RQ4 with structured partners,
+treated cells from one random half of the stage-III cells are paired with controls from the
+other half at random, through kNN or OT rows, or by row averages. RQ2 is repeated with four
+training-target designs (sampled or row-averaged, with or without restriction to training
+clones), and RQ1 in other expression spaces and with growth-informed OT using a cell-cycle
+prior~\cite{Tirosh_2016}. We also test the label transfer by leaving out one clone at a
+time, compute paired clone-bootstrap intervals for fate differences, and score CellRank~2
+fate probabilities from the same OT plan~\cite{Weiler_2024}. Finally, the RQ1 protocol is
+applied to a second lineage dataset, LARRY in vitro haematopoiesis~\cite{Weinreb_2020}, in
+three clone-subsample pools per transition (not biological replicates).
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_coupling_recovery.pdf}
 \caption{Coupling recovery (RQ1, primary set, pooled over replicates, forward direction).
 (a)--(c) Clone-retrieval AUROC: later cells ranked by coupling weight, with the early cell's
-sisters as positives. (d)--(f) Own-clone mass divided by its analytic chance (log scale). Points: OT over the entropy grid; bars: 95\% bootstrap CIs over clones.
-Dashed: kNN ($k=10$); dotted: independent coupling, equal to chance by construction.
+sisters as positives. (d)--(f) Own-clone mass divided by its analytic chance (log scale). Points: OT over the entropy grid. Bars: 95\% bootstrap CIs over clones.
+Dashed: kNN ($k=10$). Dotted: independent coupling, equal to chance by construction.
 $\varepsilon=0.05$ (balanced) was fixed in advance for RQ2 and RQ4.}
 \label{fig:rq1}
 \end{figure*}
@@ -518,34 +505,32 @@ $d_s=M_{A,s}-M_{B,s}$. We report
 with a 95\% percentile bootstrap interval (10{,}000 resamples of seeds) and a two-sided
 Wilcoxon signed-rank test. The splits reuse the same biological material. These intervals
 and tests therefore measure stability across splits and model fits, not uncertainty for a
-new biological replicate. We call them split-stability intervals; the clone-bootstrap
-intervals of RQ1 are called bootstrap CIs. $p$-values are Holm-corrected~\cite{Holm_1979} within families.
-In RQ2 a family is a cell set, transition and coupling; it covers every model against the
+new biological replicate. We call them split-stability intervals, and the clone-bootstrap
+intervals of RQ1 bootstrap CIs. $p$-values are Holm-corrected~\cite{Holm_1979} within families.
+In RQ2 a family is a cell set, transition and coupling, and it covers every model against the
 constant median and against the random forest. In RQ3 a family is a cell set, transition and
-metric; it covers every representation against chance and every pair of representations.
+metric, and it covers every representation against chance and every pair of representations.
 
 In RQ2 a difference counts as equivalent only if its whole interval lies in $(-\delta,\delta)$,
 with $\delta=0.01$ MAE fixed in advance as in~\cite{Kanu_TCBB}. Because each state
 component is scaled to $[0,1]$, $\delta$ is 1\% of the state range and
-\rqTwoDeltaPctOne--\rqTwoDeltaPctThree\% of the constant-median error; we treat a gain below it as too small to change how a cell's state
+\rqTwoDeltaPctOne--\rqTwoDeltaPctThree\% of the constant-median error. We treat a gain below it as too small to change how a cell's state
 would be read. An interval that merely contains zero is not equivalence.
 
 \emph{Estimands.} RQ1 scores couplings as they are used in practice: fitted once on all
 cells of both stages (transductive), then compared with the barcodes, which the coupling
 never sees. In RQ2 no sister of a test clone is a training target, and state scaling,
-models and representations are fitted on training clones only; the coupling that supplies
-OT training targets is the RQ1 coupling and therefore transductive. A post-review
+models and representations are fitted on training clones only. The coupling that supplies
+OT training targets is the RQ1 coupling and is therefore transductive. A post-review
 inductive analysis refits gene selection, scaling, PCA, cost scale, Sinkhorn potentials and
 the full plan on each split without validation and test clones. Each $\bar d$ is also reported as a percentage of the
 constant-median MAE. RQ1--RQ3 are repeated without doublet-flagged cells as a pre-specified
 sensitivity analysis. Each analysis script was committed before it ran, and every output
 records the git commit and the SHA-256 of its inputs. Every number in this paper is
-generated from those outputs. The repository (\url{https://github.com/xaviwho/sisbar_eva})
-contains every script, the environment specifications, a script that downloads the GEO data
-and the authors' barcode table and checks their SHA-256 values, the analysis plan with its
-dated changes, and all result tables used here; large intermediates (expression objects,
-couplings) are regenerated by the scripts. The plan was committed (commit
-\texttt{65cd70d}) before any analysis result existed.
+generated from those outputs. The public repository (Data and Code Availability) holds the
+scripts, environment specifications, the dated analysis plan and all result tables. Large
+intermediates (expression objects, couplings) are regenerated by the scripts. The plan was
+committed (commit \texttt{65cd70d}) before any analysis result existed.
 
 \begin{table}[!t]
 \centering
@@ -577,11 +562,9 @@ Post-review & Partner error; proximity baselines; structured partners; target de
 % ---------------------------------------------------------------------------
 \section{Results}\label{sec:results}
 
-Primary-set results are reported below; the doublet-sensitivity set and the cap-robustness
-check are in the supplementary tables (Tables~S1--S5), and the post-review additions in
-Tables~S6--S21 (supplementary material). Where a
-pre-specified expectation (stated in the analysis plan before any result) was not met, we
-say so.
+We report the primary set below. The doublet-sensitivity set and the cap-robustness check
+are in Tables~S1--S5, and the post-review additions in Tables~S6--S21 (supplementary
+material). Where an expectation stated in the analysis plan was not met, we say so.
 
 \begin{figure*}[!t]
 \centering
@@ -633,13 +616,13 @@ alone, with a Gaussian kernel, gave AUROC \gaussAUROCOne, \gaussAUROCTwo{} and
 \gaussAUROCThree{}, identical for every kernel width (Table~S14). OT's higher AUROC
 therefore comes from its column constraint, not from proximity. kNN couplings with
 $k=5$--50 ranked at chance (AUROC \knnAllAUROCMin--\knnAllAUROCMax), and their sister mass
-fell from \knnFiveEnr{} times chance at $k=5$ to \knnFiftyEnr{} at $k=50$; OT spreads each
+fell from \knnFiveEnr{} times chance at $k=5$ to \knnFiftyEnr{} at $k=50$. OT spreads each
 row over \otNeffMin--\otNeffMax{} effective partners, so enrichment must be read with that
 spread. OT's average precision was \apOTRatioMin--\apOTRatioMax{} times chance. Partner
 error (\ref{eq:pe}) located OT's partners relative to the sisters: $R=\peOTOne$
 \peOTCIOne, \peOTTwo{} \peOTCITwo{} and \peOTThree{} \peOTCIThree{} (Table~S15). At
 I$\to$II and II$\to$III, OT partners thus lay about halfway between a sister and a random
-cell; at III$\to$IV they were as far as random cells. kNN partners were similarly
+cell. At III$\to$IV they were as far as random cells. kNN partners were similarly
 close (\peKnnOne, \peKnnTwo{} and \peKnnThree).
 
 \emph{Robustness.} All \nOTSolves{} OT solves converged. The backward direction gave AUROC
@@ -657,14 +640,14 @@ clones marked by a single viral barcode, OT AUROC was \sbAUROCOne, \sbAUROCTwo{}
 barcode combinations do not drive the result. With 15 or 50 PCs or 4{,}000 HVGs, OT AUROC
 was \genOTAUROC, kNN AUROC \genKnnAUROC, and III$\to$IV partner error \genOTRThree{}
 (Table~S19). Growth-informed balanced OT helped modestly, most at III$\to$IV (AUROC
-\grAUROCOneOne, \grAUROCOneTwo{} and \grAUROCOneThree{} with $\lambda=1$; $R=\grROneThree$
-at III$\to$IV); growth-informed unbalanced OT did worse (AUROC \grUnbAUROC).
+\grAUROCOneOne, \grAUROCOneTwo{} and \grAUROCOneThree{} with $\lambda=1$, and $R=\grROneThree$
+at III$\to$IV). Growth-informed unbalanced OT did worse (AUROC \grUnbAUROC).
 
 \subsection{Fate-level agreement}\label{sec:fate}
 For each early cluster with at least 20 cross-stage clones we compared two distributions
 over later clusters (Fig.~\ref{fig:fate}). One is predicted by transporting the cluster's
-barcoded cells with the coupling. The other is measured on the clones' sister cells. We
-compared them by total-variation distance (TVD). Later cells outside the clone table carry
+barcoded cells with the coupling. The other is measured on the clones' sister cells, and
+the two are compared by TVD. Later cells outside the clone table carry
 labels transferred by a $k$-nearest-neighbour vote. OT ($\varepsilon=0.05$) was closer to
 the clonal distribution than the independent coupling for \fateNBetterOne{} of
 \fateNClustersOne{} clusters at I$\to$II, \fateNBetterTwo{} of \fateNClustersTwo{} at
@@ -705,15 +688,14 @@ In LARRY haematopoiesis (Table~S20; \larryNClonesA{} cross-stage clones at day 2
 with AUROC \larryAUROCA{} and \larryAUROCB{} (\larryOTEpsAUROC{} over the entropy grid; every
 pool within \larryPoolMaxDev), with AP \larryAPRA{} and \larryAPRB{} times chance. Partner
 error was $R=\larryRA$ and \larryRB, no better than kNN (\larryKnnRA{} and
-\larryKnnRB), whose ranking was again at chance (AUROC \larryKnnAUROC); the Gaussian kernel
+\larryKnnRB), whose ranking was again at chance (AUROC \larryKnnAUROC). The Gaussian kernel
 reached \larryGaussAUROCA{} and \larryGaussAUROCB. OT was closer to the clonal fates than
 independent for \larryFateNBetterA{} of \larryFateNA{} and \larryFateNBetterB{} of
 \larryFateNB{} early cell types (e.g.\ day-2 neutrophils, TVD \larryTvdOTNeu{} vs.\
 \larryTvdIndNeu), but not for day-4 undifferentiated cells (\larryTvdOTUnd{} vs.\
-\larryTvdIndUnd). Lineage recovery thus depends on the system: over the short intervals of
-haematopoiesis OT recovers sisters much better than across the longer stage intervals of
-neural differentiation, while the pattern of a transport-constraint advantage in ranking but not in
-partner distance is shared.
+\larryTvdIndUnd). Lineage recovery thus depends on the system. Over the short intervals of haematopoiesis, OT
+recovers sisters much better than over the longer stages of neural differentiation. In both
+systems, however, the transport constraint improves ranking but not partner distance.
 
 \begin{figure*}[!t]
 \centering
@@ -748,7 +730,6 @@ criterion the models are practically equivalent to the constant. This holds even
 (Cohen's $d_z$ \rqTwoTrueDzMin--\rqTwoTrueDzMax). Measured lineage gives the marker-state
 forecast a real but small signal.
 
-
 No model beat the random forest under true lineage (\rqTwoTrueBeatRFN{} of
 \rqTwoTrueVsRFN{} intervals below zero), and the Transformer was equivalent to it in all
 \rqTwoTrfRFN{} transition $\times$ coupling cells. Across all couplings, Ridge or the
@@ -757,7 +738,7 @@ at most \rqTwoBeatRFMaxPct\% of the constant MAE.
 
 Independent pairs behaved as Proposition~1 of~\cite{Kanu_TCBB} predicts. At I$\to$II and
 II$\to$III every model trained on them was worse than its own constant median
-(\rqTwoIndNWorse{} of \rqTwoIndN; $+$\rqTwoIndPctMin{} to $+$\rqTwoIndPctMax\%). Models
+(\rqTwoIndNWorse{} of \rqTwoIndN, $+$\rqTwoIndPctMin{} to $+$\rqTwoIndPctMax\%). Models
 trained on OT pairs at these transitions gained \rqTwoOTGainMinPct--\rqTwoOTGainMaxPct\%
 over their constant, similar to true lineage. For this two-dimensional state, OT pairs carry
 as much usable signal as sister pairs.
@@ -770,8 +751,8 @@ true-lineage constant. Models trained on these pairs beat their own constant by
 \rqTwoThreeOIGainMinPct--\rqTwoThreeOIGainMaxPct\%, and these are the only
 \rqTwoNNonEquivThree{} non-equivalent model-vs.-constant results. Yet their MAE
 (\rqTwoThreeOIMin--\rqTwoThreeOIMax) is worse than the true-lineage constant and the
-true-lineage models (\rqTwoThreeTrueMin--\rqTwoThreeTrueMax; Table~\ref{tab:rq2}, a
-descriptive contrast that was not pre-specified). Of the \rqTwoNComparisons{} pre-specified
+true-lineage models (\rqTwoThreeTrueMin--\rqTwoThreeTrueMax; Table~\ref{tab:rq2}). This contrast is descriptive
+and was not pre-specified. Of the \rqTwoNComparisons{} pre-specified
 comparisons, the only other non-equivalent one is \rqTwoNEOtherDesc{}
 ($+$\rqTwoNEOtherPct\%). A post-review comparison of target designs (Table~S17) traced the
 III$\to$IV gains to background targets. Only \fgShareOne\%, \fgShareTwo\% and
@@ -815,11 +796,10 @@ straddle $-\delta$, and remained \tdTwoPCOTVsTrue{} MAE worse than true pairs (T
 
 \input{tables/tab_rq2_mae}
 
-
 \subsection{State adequacy}\label{sec:rq3}
 A clone's fate was the majority cluster of its later sister cells. There were
 \rqThreeClassesOne, \rqThreeClassesTwo{} and \rqThreeClassesThree{} classes per transition,
-including a pooled ``other''; every named class had at least 30 clones, as pre-specified.
+including a pooled ``other''. Every named class had at least 30 clones, as pre-specified.
 The same multinomial logistic regression predicted fate from four representations of the
 early sister cell (Fig.~\ref{fig:rq3}). Macro-AUROC for I$\to$II, II$\to$III and
 III$\to$IV was \rqThreeAUCPDOne, \rqThreeAUCPDTwo{} and \rqThreeAUCPDThree{} for the
@@ -838,9 +818,9 @@ Against 30-PC, (Pg, D) differed by \rqThreeDPgPCOne{} [\rqThreeDPgPCLoOne,
 \rqThreeDzPgPCOne, \rqThreeDzPgPCTwo{} and \rqThreeDzPgPCThree). All
 \rqThreeMarkerNSig{} of \rqThreeMarkerN{} marker-vs.-expression comparisons were
 significant after Holm correction, with gaps of \rqThreeMarkerGapMin--\rqThreeMarkerGapMax.
-Balanced accuracy shows the same picture. For (Pg, D) it was \rqThreeBaccPgDOne,
-\rqThreeBaccPgDTwo{} and \rqThreeBaccPgDThree; for 30-PC it was \rqThreeBaccPCOne,
-\rqThreeBaccPCTwo{} and \rqThreeBaccPCThree; chance was \rqThreeChanceBaccOne,
+Balanced accuracy shows the same picture: \rqThreeBaccPgDOne, \rqThreeBaccPgDTwo{} and
+\rqThreeBaccPgDThree{} for (Pg, D) and \rqThreeBaccPCOne, \rqThreeBaccPCTwo{} and
+\rqThreeBaccPCThree{} for 30-PC, against chance levels of \rqThreeChanceBaccOne,
 \rqThreeChanceBaccTwo{} and \rqThreeChanceBaccThree.
 
 Replacing the pluripotency score P by the progenitor score Pg changed macro-AUROC by at
@@ -850,7 +830,7 @@ fate-bias axis, an LDA fitted on training clones, added only
 \rqThreePCFateMin--\rqThreePCFateMax{} over the 30 PCs it is built from. In the
 sensitivity set, (Pg, D) reached \rqThreeSensAUCPgDOne, \rqThreeSensAUCPgDTwo{} and
 \rqThreeSensAUCPgDThree{} and 30-PC reached \rqThreeSensAUCPCOne, \rqThreeSensAUCPCTwo{}
-and \rqThreeSensAUCPCThree; marker states were again lower in \rqThreeSensMarkerNSig{} of
+and \rqThreeSensAUCPCThree. Marker states were again lower in \rqThreeSensMarkerNSig{} of
 \rqThreeMarkerN{} comparisons (Table~S3). In a post-review leave-one-replicate-out analysis
 (Table~S8), 30-PC and the fate-bias axis each exceeded (Pg, D) in all \loroNFolds{}
 held-out replicates (mean macro-AUROC for (Pg, D)
@@ -867,7 +847,7 @@ for \crFateNBetterOT, with its largest gain for III-NPvMB (TVD \crTvdNPvMB{} vs.
 \emph{Dopaminergic lineage (descriptive).} Of \daNPvMBClones{} cross-stage clones whose
 stage-III cells are mostly III-NPvMB, only \daNmDA{} produced any stage-IV dopaminergic
 cell. The sisters of III-NPvMB clones were mostly \daTopFate{} (\daTopFatePct\% of cells)
-and \daSecondFate{} (\daSecondFatePct\%); \daMDAPct\% were dopaminergic. Clone-mean Pg, D and the first LDA axis separated dopaminergic-producing from
+and \daSecondFate{} (\daSecondFatePct\%), and only \daMDAPct\% were dopaminergic. Clone-mean Pg, D and the first LDA axis separated dopaminergic-producing from
 other NPvMB clones with AUROC \daAUCPg, \daAUCD{} and \daAUCLDA. We draw no inferential
 conclusion from \daNmDA{} positives.
 
@@ -876,9 +856,9 @@ conclusion from \daNmDA{} positives.
 \includegraphics[width=\columnwidth]{figures/fig5_state_adequacy.pdf}
 \caption{State adequacy (RQ3, primary set). Macro-AUROC for predicting a clone's later fate
 from its early sister cell, with an identical classifier for each representation. Small
-points: \rqThreeSeeds{} clone-level splits; large markers: mean $\pm$ SD. (P, D): original
-panels~\cite{Kanu_TCBB}; (Pg, D): progenitor score replacing pluripotency; fate-bias axis: LDA on 30 PCs
-fitted on training clones.}
+points: \rqThreeSeeds{} clone-level splits. Large markers: mean $\pm$ SD. (P, D): original
+panels~\cite{Kanu_TCBB}. (Pg, D): progenitor score replacing pluripotency. Fate-bias axis:
+LDA on 30 PCs fitted on training clones.}
 \label{fig:rq3}
 \end{figure}
 
@@ -908,7 +888,7 @@ treated cell carries its own effect and a random partner adds noise but no bias.
 expected, the mean effect was robust to mismatch and the per-cell effect degraded steadily.
 With nonlinear, multi-axis or reversed effects (post-review; Table~S12) the RMSE at the
 measured rates was unchanged (\effRMSEMin--\effRMSEMax), as (\ref{eq:rq4}) implies for an
-additive effect; a sparse effect over 20 genes raised it to
+additive effect. A sparse effect over 20 genes raised it to
 \effSparseRMSEMin--\effSparseRMSEMax.
 
 The scalar model, however, treats every wrong partner as a random cell, whereas OT and kNN
@@ -918,7 +898,7 @@ effect was \strOTSampRMSE{} with a partner sampled from the OT row and \strOTBar
 the barycentric partner, against \strRandRMSE{} with a random partner. kNN partners did as
 well (\strKnnSampRMSE{} sampled), and the correlation with the true effect was \strOTR{}
 for OT (random: \strRandR). A sparse effect raised every error (OT sampled
-\strSpOTSampRMSE, random \strSpRandRMSE). OT's bias stayed within $\pm$\strOTMaxAbsBias; kNN
+\strSpOTSampRMSE, random \strSpRandRMSE). OT's bias stayed within $\pm$\strOTMaxAbsBias, and kNN
 had a small negative bias with the linear effect (\strKnnBias). Partners that are wrong as
 lineage but close in state thus give accurate per-cell effects when, as here, the effect
 varies smoothly with state. The per-cell cost of pairing is set by how far partners lie in
@@ -929,11 +909,11 @@ the directions the effect depends on, which a lineage mismatch rate does not mea
 \includegraphics[width=\columnwidth]{figures/fig6_perturbation.pdf}
 \caption{Consequence of pairing error for a perturbation model (RQ4; II$\to$III later-stage
 cells, linear effect). (a) Scalar model: a fraction $m$ of treated cells is paired with a
-random control; RMSE of the estimated per-cell effect (100 seeds per point, bands: 95\%
+random control. RMSE of the estimated per-cell effect (100 seeds per point, bands: 95\%
 intervals). Stars: mismatch rates measured in RQ1 for the fixed OT coupling (1 $-$
 own-clone mass), all within \rqFourMeasGap{} of $m=1$. (b) Structured partners
 (post-review): each treated cell is paired with a control from the other half of the cells,
-chosen at random, sampled from its kNN or OT row, or as the row average (avg., bary.);
+chosen at random, sampled from its kNN or OT row, or as the row average (avg., bary.).
 \strSeeds{} seeds, bars: 95\% intervals.}
 \label{fig:rq4}
 \end{figure}
@@ -945,20 +925,17 @@ that inferred couplings link cells to their descendants, and that marker states 
 fate. Both hold only in part, and in each case the part that holds is at the population
 level.
 
-\emph{Couplings recover populations, not cells.} Entropic OT placed
-\rqOneEnrMinT--\rqOneEnrMaxT{} times the chance mass on sister cells and ranked them above
-other later cells (AUROC \rqOneAUROCMinT--\rqOneAUROCMaxT). It was also closer to the clonal
-fate composition than the independent coupling for \fateNBetterAll{} of
-\fateNClustersAll{} early clusters, and for \fateMeasNBetterAll{} on measured labels alone
-(descriptive counts). Yet at most \rqOneMassPctMaxT\% of an early cell's mass
+\emph{Couplings recover populations, not cells.} OT ranked sisters above chance and was
+closer than the independent coupling to the clonal fate composition of \fateNBetterAll{} of
+\fateNClustersAll{} early clusters. Yet at most \rqOneMassPctMaxT\% of an early cell's mass
 reached its sisters, and its heaviest partner was a sister for at most
-\rqOneTopOnePctMaxT\% of cells. With paired intervals, OT's fate gains held on both label
-sets for \fpBothBetter{} of \fpNClusters{} clusters, including the ventral-midbrain
-progenitors, whereas one III$\to$IV deficit held only with transferred labels, so the
-latest transition's fate agreement depends partly on label transfer. These findings do not
-conflict. A population-level quantity averages over many cells whose individual partners
-are interchangeable within a state, so a coupling can be right in aggregate while almost
-every pair is wrong.
+\rqOneTopOnePctMaxT\% of cells. These findings do not conflict. A population-level quantity
+averages over many cells whose individual partners are interchangeable within a state, so a
+coupling can be right in aggregate while almost every pair is wrong. With paired intervals,
+the fate gains held on both label sets for \fpBothBetter{} of \fpNClusters{} clusters,
+including the ventral-midbrain progenitors. One III$\to$IV deficit held only with
+transferred labels, so fate agreement at the latest transition depends partly on label
+transfer.
 
 The baselines show what the transport constraint adds. Ranking by distance alone gave AUROC
 \gaussAUROCMin--\gaussAUROCMax, so OT's ranking advantage comes from its column
@@ -971,26 +948,23 @@ haematopoiesis OT reached AUROC \larryAUROCA--\larryAUROCB{} with partner errors
 interval between samples and how strongly state determines fate. Even in haematopoiesis,
 much fate bias was not explained by transcriptional state~\cite{Weinreb_2020}.
 
-RQ4 is a conditional, synthetic propagation analysis, not a validation of any perturbation
-model, and its two versions bracket the answer. If wrong partners were random cells, OT's
-measured mismatch rates (\rqFourMeasMin--\rqFourMeasMax) would make per-cell effects as
-noisy as random pairing. OT and kNN partners are not random: chosen in expression space,
-they kept the per-cell RMSE at \strOTSampRMSE, against \strRandRMSE{} for random partners,
-and the mean effect stayed unbiased in both versions. Which case applies depends on how far
-partners lie from the true counterpart in the directions the response depends on. For
+RQ4 is a conditional, synthetic analysis, not a validation of any perturbation model, and
+its two versions bracket the answer. Random wrong partners at OT's measured mismatch rates
+made per-cell effects as noisy as random pairing, whereas partners chosen in expression
+space kept the error low, and the mean effect stayed unbiased in both. What matters is how
+far partners lie from the true counterpart in the directions the response depends on. For
 lineage, (\ref{eq:pe}) places OT partners about halfway to random at the first two
-transitions and at random distance at III$\to$IV. Per-cell responses read off OT-paired
-cells should therefore be checked with such a distance, not judged from a mismatch rate in
-either direction.
+transitions and at random distance at III$\to$IV, so per-cell responses read off OT-paired
+cells should be checked with such a distance, not judged from a mismatch rate.
 
 \emph{Marker states are a bottleneck.} The two-score state carries fate information
 (macro-AUROC \rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT), but the transcriptome carries more
 (30-PC: \rqThreeAUCPCMinT--\rqThreeAUCPCMaxT), and replacing the pluripotency panel changed
 little, so the limit is the dimensionality of the summary, not the choice of genes. RQ2
 shows the same limit from the other side. With exact sister pairs, models beat the
-constant by only \rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error; with 30 PCs as
-input the gain exceeded the margin at II$\to$III, though not at the other transitions, where
-little of the sister's later state appears predictable by either input. The same contrast
+constant by only \rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error. With 30 PCs as
+input the gain exceeded the margin at II$\to$III but not at the other two transitions, where
+little of the sister's later state appears predictable from either input. The same contrast
 explains why OT pairs forecast as well as true pairs with (Pg, D): when the state is coarse,
 a coupling that is right about populations is good enough, and only with the richer input
 did true pairs pull ahead. A larger model did not help.
@@ -1012,11 +986,11 @@ here, into a checklist for evaluating inferred couplings and marker states again
 \toprule
 Check & Reason (this study) \\
 \midrule
-Split by clone, never by cell & Sisters share state; cell-level splits leak the target \\
+Split by clone, never by cell & Sisters share state, so cell-level splits leak the target \\
 Report own-clone mass with its analytic chance & Mass scales with pool size (Table~S4) \\
 Report AUROC (ties $=\frac12$) with mass and top-$k$ & kNN: AUROC $\approx 0.5$ despite above-chance mass (Fig.~\ref{fig:rq1}) \\
-Include proximity baselines (kNN over $k$, distance kernel) & Distance ranking explains part of OT's AUROC; kNN partners as close (Tables~S14, S15) \\
-Separate population- from cell-level agreement & Fate composition recovered (Fig.~\ref{fig:fate}); sisters not (Fig.~\ref{fig:rq1}) \\
+Include proximity baselines (kNN over $k$, distance kernel) & Distance ranking explains part of OT's AUROC, and kNN partners are as close (Tables~S14, S15) \\
+Separate population- from cell-level agreement & Fate composition recovered (Fig.~\ref{fig:fate}), sisters not (Fig.~\ref{fig:rq1}) \\
 Measure partner distance, not only mismatch & Mismatch near 1, yet small effect error with OT partners (Fig.~\ref{fig:rq4}b) \\
 Score fate agreement on measured labels, with paired intervals & One III$\to$IV deficit holds only with transferred labels (Table~S18) \\
 Vary the input, not only the pairs & True pairs beat OT only with a 30-PC input (Table~S6) \\
@@ -1031,10 +1005,10 @@ Fix settings before results; date every change & $\varepsilon$ and $\delta$ fixe
 
 % ---------------------------------------------------------------------------
 \subsection{Limitations}\label{sec:limitations}
-The most basic limit is the ground truth itself. Sister cells share an ancestor three to
-four divisions back and then diverge, so recovering a sister is likely harder than
-recovering a cell's own future state; but sequencing cannot observe the same cell twice,
-and sisters remain the closest reference measurable at this scale.
+The first limit is the ground truth itself. Sister cells share an ancestor three to four
+divisions back and then diverge, so recovering a sister is likely harder than recovering a
+cell's own future state. Sequencing, however, cannot observe the same cell twice, and
+sisters are the closest reference measurable at this scale.
 
 The lineage information is also incomplete. Only barcoded clones with cells at both stages
 can serve as positives, all other later cells are background, and the deposited table
@@ -1057,26 +1031,22 @@ favours partners chosen by state; real responses need not be additive or smooth.
 structured version also pairs cells within one population, so it does not reproduce the
 lineage distances measured in RQ1. RQ4 therefore shows how pairing error propagates, not
 how large it is for any particular treatment. The analyses added after review were
-exploratory; their settings were fixed before they were run, but they were not part of the
-original plan, and two were run at reduced size (fewer seeds, capped cell numbers).
+exploratory. Their settings were fixed before they ran, but they were not in the original
+plan, and two were run at reduced size (fewer seeds, capped cell numbers).
 
 % ---------------------------------------------------------------------------
 \section{Conclusion}\label{sec:conclusion}
-In one human embryonic stem cell line differentiated with one protocol, measured lineage
-shows that entropic OT couplings capture shared ancestry above chance and recover
-population-level fate composition at early transitions. They do not, however, link
-individual cells to their sisters, and their partners are not clearly closer to the sisters
-than nearest neighbours. In haematopoiesis the same protocol finds much stronger recovery, so
-the gap is a property of the system, not of OT alone. Two-score marker states carry some
-fate information, but much less than the transcriptome. Even with exact sister pairs they
-support forecasts that are practically equivalent to a constant, and only a richer input
-revealed an advantage of true over OT pairs. Whether pairing error matters for a
-perturbation model depends on how far partners lie in state, which a mismatch rate does not
-measure. In settings like this one, OT couplings should therefore be used for population
-quantities, checked cluster by cluster, and not as cell-to-sister correspondences.
-Low-dimensional marker states should be benchmarked against richer representations, and
-claims about either should be checked against lineage where it exists
-(Table~\ref{tab:checklist}).
+In one human embryonic stem cell line differentiated with one protocol, entropic OT
+couplings captured shared ancestry above chance and recovered population-level fate
+composition at early transitions, but did not link individual cells to their sisters. In
+haematopoiesis the same protocol found stronger recovery, so the gap depends on the system.
+Two-score marker states carried less fate information than the transcriptome, and even
+exact sister pairs gave forecasts equivalent to a constant. The cost of pairing error for a
+perturbation model depends on partner distance in state, which a mismatch rate does not
+measure. In settings like this one, OT couplings should be used for population quantities,
+checked cluster by cluster, and not as cell-to-sister correspondences. Marker states should
+be benchmarked against richer representations, and claims about either should be checked
+against lineage where it exists (Table~\ref{tab:checklist}).
 
 Future work will follow three directions. The first is couplings that use lineage directly:
 barcodes observed in a subset of cells could constrain or calibrate the transport plan, and
@@ -1087,6 +1057,16 @@ advance. The third is replacing the simulated perturbation of RQ4 with real pert
 data, to measure partner distance and per-cell error for a specific treatment.
 
 % ---------------------------------------------------------------------------
+\section*{Data and Code Availability}
+All data are public. The SISBAR data~\cite{You_2023} are in the NCBI Gene Expression
+Omnibus (GEO): replicate~1 of all four stages under accession GSE207921, and replicates~2
+and~3 under GSE221592, whose supplementary files include the authors' barcode-to-cell
+table. The LARRY
+data~\cite{Weinreb_2020} are under GEO accession GSE140802. All are available at
+\url{https://www.ncbi.nlm.nih.gov/geo/}. The analysis code, the time-stamped analysis plan
+and all result tables are at \url{https://github.com/xaviwho/sisbar_eva}. Its download
+scripts retrieve every input file and check its SHA-256 value.
+
 % ---------------------------------------------------------------------------
 \ifCLASSOPTIONcompsoc
   \section*{Acknowledgments}

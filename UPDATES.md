@@ -56,6 +56,11 @@
   submission, a neutral label such as "supplementary analyses" or "additional analyses"
   avoids pointing to an earlier review. Change it everywhere? (Not done yet.)
 
+- **Q13 update (2026-12-14).** The co-author recommends including biographies at submission,
+  and the author will send them. Page 12 is full, so three biographies (about two-thirds of a
+  column) will push onto page 13. Options: further cuts, or accept a 13th page (overlength
+  charge).
+
 ## Done
 
 - [x] 2026-11-19 — (VS Code) A4 results into the paper, page budget, tag (this log entry).
@@ -101,6 +106,29 @@
 ---
 
 ## Log (newest first)
+
+### 2026-12-14 (later) — Claude (VS Code) — co-author feedback: Fig. 1, data sources, readability
+- Title: the author chose "Evaluating Optimal-Transport Couplings and Marker States Against
+  Clonal Lineage". The running head, supplement title and README now match.
+- Fig. 1(b) redrawn (generator committed first, `2996484`; the rerun changed no number):
+  - three inputs on top;
+  - the RQs in two rows, one per assumption tested;
+  - "uses:" chips mark each RQ's inputs;
+  - RQ1→RQ4 (mismatch rate *m*) is the only dependency, and nothing flows back.
+  The caption says so explicitly.
+- New unnumbered section "Data and Code Availability", before the Acknowledgments: GEO
+  GSE207921 / GSE221592 / GSE140802, the barcode table, and the repo with its download
+  scripts.
+- Readability pass:
+  - semicolons in the body cut from 110 to 44 (the rest separate list items or sit in
+    table cells);
+  - the abstract's "most early progenitor clusters" now gives the count;
+  - Limitations no longer says "The most basic limit";
+  - the Discussion RQ4 paragraph and the Conclusion are shorter and no longer repeat
+    Results;
+  - the repository details in Methods now point to the availability section.
+- Abbreviations table set in two column pairs to save space. Still 12 pages, no overfull
+  boxes.
 
 ### 2026-12-14 — Claude (VS Code) — pulled the author's edits
 - Pulled 7 "Compiled …" commits (cf6b5dc..bc33a63). All of them change only `paper/main.tex`:

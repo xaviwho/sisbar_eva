@@ -1,6 +1,7 @@
 # sisbar_eva — lineage-grounded evaluation of cell couplings and state representations
 
-Code and result tables for an evaluation study that uses measured clonal lineage (SISBAR
+Code and result tables for *Evaluating Optimal-Transport Couplings and Marker States Against
+Clonal Lineage*, an evaluation study that uses measured clonal lineage (SISBAR
 split barcoding; You et al., *Cell Stem Cell* 2023, doi:10.1016/j.stem.2023.02.007) to test
 two assumptions behind differentiation models:
 
