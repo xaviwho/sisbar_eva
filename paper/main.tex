@@ -199,12 +199,13 @@ analysis flow, and Table~\ref{tab:methods} lists the settings.
 \includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
 \caption{Study overview. (a) Lineage ground truth: barcoded progenitors divide three to four
 times, the culture is split, and one half is profiled at stage $t$ and the other at $t{+}1$, so
-a shared barcode links sister cells across the transition. (b) Analysis flow. Three inputs
-(top) feed four questions, grouped by the assumption they test; the chips in each box mark
-the inputs it uses. RQ1--RQ3 are run independently on the same cells. The only dependency
-is RQ1$\to$RQ4: the mismatch rate measured in RQ1 sets the pairing error simulated in RQ4,
-and nothing flows back. All four results feed the checklist in Table~\ref{tab:checklist},
-and all share the protocol in the bottom strip.}
+a shared barcode links sister cells across the transition, and these links are the first
+input in (b). (b) Analysis flow. Three inputs (top) feed four questions, grouped by the
+assumption they test; the chips in each box mark the inputs it uses. RQ1--RQ3 run
+independently on the same cells. The only dependency between questions is RQ1$\to$RQ4: the
+mismatch rate measured in RQ1 sets the pairing error simulated in RQ4, and nothing flows
+back. All four results feed the checklist (Table~\ref{tab:checklist}), and all share the
+protocol in the bottom strip.}
 \label{fig:overview}
 \end{figure*}
 

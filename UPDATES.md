@@ -116,6 +116,12 @@
   - "uses:" chips mark each RQ's inputs;
   - RQ1→RQ4 (mismatch rate *m*) is the only dependency, and nothing flows back.
   The caption says so explicitly.
+- Fig. 1 revised again (author request, generator commit before the rerun):
+  - a line under the three inputs and a vertical line down each side carry arrows into every
+    RQ box;
+  - RQ1/RQ4 and RQ2/RQ3 feed a "Synthesis: checklist" strip;
+  - panel (a) has a bracket spanning both stages that leads into the Sister links box.
+  Still 12 pages.
 - New unnumbered section "Data and Code Availability", before the Acknowledgments: GEO
   GSE207921 / GSE221592 / GSE140802, the barcode table, and the repo with its download
   scripts.
