@@ -50,6 +50,12 @@
   Options when accepted: (a) cut about half a page then; (b) pay the overlength charge for a
   13th page. Placeholders are commented out at the end of `main.tex`.
 
+- **Q14 (2026-12-14) — "post-review" wording.** Your edit removed "After peer review we
+  added", but "post-review" still appears about 15 times: main text, the settings table
+  row, and the supplement intro and section title. If this goes to TCBB as a new
+  submission, a neutral label such as "supplementary analyses" or "additional analyses"
+  avoids pointing to an earlier review. Change it everywhere? (Not done yet.)
+
 ## Done
 
 - [x] 2026-11-19 — (VS Code) A4 results into the paper, page budget, tag (this log entry).
@@ -95,6 +101,18 @@
 ---
 
 ## Log (newest first)
+
+### 2026-12-14 — Claude (VS Code) — pulled the author's edits
+- Pulled 7 "Compiled …" commits (cf6b5dc..bc33a63). All of them change only `paper/main.tex`:
+  - new title ("Testing Optimal-Transport Couplings and Marker States Against Lineage…");
+  - `\IEEEmembership` author tags;
+  - contributions rewritten without numbers;
+  - new abbreviations table (now Table 1);
+  - one sentence in the Methods opening.
+- Build check: 12 pages, no overfull boxes and no undefined references. Every abbreviation
+  in the table is used in the text.
+- Fixed the new Methods sentence ("analyses … in two rounds (Section …)": number agreement
+  and a missing space), `aac9fb4`. Raised Q14 (post-review wording).
 
 ### 2026-11-19 — Claude (VS Code) — A4 results written into the paper
 - Generator `scripts/10_results_paper.py`: `second_review()` (committed `26d1cd2` before
