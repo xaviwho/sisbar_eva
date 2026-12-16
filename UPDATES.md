@@ -50,12 +50,6 @@
   Options when accepted: (a) cut about half a page then; (b) pay the overlength charge for a
   13th page. Placeholders are commented out at the end of `main.tex`.
 
-- **Q14 (2026-12-14) — "post-review" wording.** Your edit removed "After peer review we
-  added", but "post-review" still appears about 15 times: main text, the settings table
-  row, and the supplement intro and section title. If this goes to TCBB as a new
-  submission, a neutral label such as "supplementary analyses" or "additional analyses"
-  avoids pointing to an earlier review. Change it everywhere? (Not done yet.)
-
 - **Q13 update (2026-12-14).** The co-author recommends including biographies at submission,
   and the author will send them. Page 12 is full, so three biographies (about two-thirds of a
   column) will push onto page 13. Options: further cuts, or accept a 13th page (overlength
@@ -63,6 +57,7 @@
 
 ## Done
 
+- [x] 2026-12-16 — Q14 answered: "post-review" → "additional analyses" everywhere (main, supplement, generated table captions).
 - [x] 2026-11-19 — (VS Code) A4 results into the paper, page budget, tag (this log entry).
 
 - [x] 2026-11-18 — (Cloud) Second review round A4.1–A4.7 (with amendments A5, A6) → scripts 00b, 18–25, results `results/18_fate_unc` … `results/25_cellrank`; see logs 2026-11-18 to 2026-11-19. Done 2026-11-19. Tag `v1.0-submission` to be recreated from VS Code.
@@ -106,6 +101,14 @@
 ---
 
 ## Log (newest first)
+
+### 2026-12-16 — Claude (VS Code) — "post-review" renamed "additional analyses"
+- Author answered Q14: yes. Main text (16 places, incl. Section title, settings-table row and
+  caption, Fig. 6(b) caption), supplement section title, and the generator's 16 table captions
+  ("Post-review addition:" → "Additional analysis:"). Generator committed before rerun; no
+  numbers changed (only captions and provenance).
+- Pulled the author's biographies (HiTeX). Body still ends on page 12; the biographies fill
+  page 13, so the paper is 13 pages (overlength page, Q13). Supplement 14 pages. Both clean.
 
 ### 2026-12-14 (later) — Claude (VS Code) — co-author feedback: Fig. 1, data sources, readability
 - Title: the author chose "Evaluating Optimal-Transport Couplings and Marker States Against

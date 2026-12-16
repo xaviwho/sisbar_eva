@@ -190,7 +190,7 @@ analyses they affect, are dated there: a memory-efficient solver for one robustn
 the tie-break rule for fate labels. Exploratory analyses were added later in two rounds
 (Section~\ref{sec:m_post}, Tables~S6--S21). Their settings, including two size reductions
 needed to fit the available computing, were also fixed in dated entries before they ran.
-They are marked as post-review in the text. Fig.~\ref{fig:overview} summarises the data and
+They are labelled as additional analyses in the text. Fig.~\ref{fig:overview} summarises the data and
 analysis flow, and Table~\ref{tab:methods} lists the settings.
 
 \begin{figure*}[!t]
@@ -458,7 +458,7 @@ that a partner drawn from the OT row is not a sister. The secondary rate is $1-\
 Each measured rate is also evaluated at its CI bounds. Every point uses 100 simulation seeds,
 with intervals from the 2.5th and 97.5th percentiles.
 
-\subsection{Post-review analyses}\label{sec:m_post}
+\subsection{Additional analyses}\label{sec:m_post}
 \textbf{Partner error:} Mismatch counts every non-sister partner as equally wrong. To measure
 how far a coupling's partners lie from the sisters, we use, in the 30-PC space,
 \begin{equation}
@@ -471,7 +471,7 @@ where $\bar D_{\mathrm{sis}}$ is the mean distance between two sisters of the sa
 independent coupling. $R=0$ means partners as close as a sister, $R=1$ as far as a random
 later cell. We also report the effective number of partners $\exp H(\mathbf{w}_i)$.
 
-The supplementary methods specify the other post-review analyses. Proximity baselines are
+The supplementary methods specify the other additional analyses. Proximity baselines are
 kNN with $k\in\{5,10,20,50\}$, a row-normalised Gaussian kernel that ranks by distance
 alone, mutual nearest neighbours and average precision. In RQ4 with structured partners,
 treated cells from one random half of the stage-III cells are paired with controls from the
@@ -521,7 +521,7 @@ would be read. An interval that merely contains zero is not equivalence.
 cells of both stages (transductive), then compared with the barcodes, which the coupling
 never sees. In RQ2 no sister of a test clone is a training target, and state scaling,
 models and representations are fitted on training clones only. The coupling that supplies
-OT training targets is the RQ1 coupling and is therefore transductive. A post-review
+OT training targets is the RQ1 coupling and is therefore transductive. An additional
 inductive analysis refits gene selection, scaling, PCA, cost scale, Sinkhorn potentials and
 the full plan on each split without validation and test clones. Each $\bar d$ is also reported as a percentage of the
 constant-median MAE. RQ1--RQ3 are repeated without doublet-flagged cells as a pre-specified
@@ -534,7 +534,7 @@ committed (commit \texttt{65cd70d}) before any analysis result existed.
 
 \begin{table}[!t]
 \centering
-\caption{Analysis settings (pre-specified, except the post-review row).}
+\caption{Analysis settings (pre-specified, except the additional-analyses row).}
 \label{tab:methods}
 \footnotesize
 \renewcommand{\arraystretch}{1.15}
@@ -554,7 +554,7 @@ RQ3 & Fate = majority later cluster ($\geq$30 clones); (P, D), (Pg, D), 30-PC, L
 RQ4 & II$\to$III stage-III cells; 200 genes; $e_i=0.5+0.25\tilde{z}_i$; $m\in\{0,\dots,1\}$ + RQ1 rates; 100 seeds \\
 Statistics & 20 clone-level splits; paired bootstrap 95\% CI; Wilcoxon + Holm; $d_z$; $\delta=0.01$ MAE \\
 Uncertainty (RQ1) & 1{,}000 bootstrap resamples of clones \\
-Post-review & Partner error; proximity baselines; structured partners; target designs; other spaces, growth prior; LARRY; CellRank~2 (Section~\ref{sec:m_post}) \\
+Additional & Partner error; proximity baselines; structured partners; target designs; other spaces, growth prior; LARRY; CellRank~2 (Section~\ref{sec:m_post}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -563,7 +563,7 @@ Post-review & Partner error; proximity baselines; structured partners; target de
 \section{Results}\label{sec:results}
 
 We report the primary set below. The doublet-sensitivity set and the cap-robustness check
-are in Tables~S1--S5, and the post-review additions in Tables~S6--S21 (supplementary
+are in Tables~S1--S5, and the additional analyses in Tables~S6--S21 (supplementary
 material). Where an expectation stated in the analysis plan was not met, we say so.
 
 \begin{figure*}[!t]
@@ -611,7 +611,7 @@ ten later cells and ties the rest. These results match the pre-stated expectatio
 chance, far from perfect, lowest at III$\to$IV, and OT not clearly better than kNN where it
 matters for pairing.
 
-\textbf{Proximity baselines and partner error (post-review):} Ranking later cells by distance
+\textbf{Proximity baselines and partner error (additional analysis):} Ranking later cells by distance
 alone, with a Gaussian kernel, gave AUROC \gaussAUROCOne, \gaussAUROCTwo{} and
 \gaussAUROCThree{}, identical for every kernel width (Table~S14). OT's higher AUROC
 therefore comes from its column constraint, not from proximity. kNN couplings with
@@ -634,7 +634,7 @@ cells, AUROC was \rqOneSensAUROCOne, \rqOneSensAUROCTwo{} and \rqOneSensAUROCThr
 difference of the block-wise solver from POT $\valMaxRelPlanDiff$). AUROC was unchanged
 (\capUncapAUROC{} vs.\ \capCapAUROC), while enrichment fell from \capCapEnr{} to
 \capUncapEnr{} with chance (Table~S4), so absolute mass and top-$k$ recall must be read
-against chance. In a post-review check restricted to
+against chance. In an additional check restricted to
 clones marked by a single viral barcode, OT AUROC was \sbAUROCOne, \sbAUROCTwo{} and
 \sbAUROCThree{} (largest change \sbMaxAbsAUROCDiff; Table~S13), so clones defined by
 barcode combinations do not drive the result. With 15 or 50 PCs or 4{,}000 HVGs, OT AUROC
@@ -670,7 +670,7 @@ Transferred labels cover \fateTransferredPctOne\%, \fateTransferredPctTwo\% and
 The choice of $k$ changed OT's TVD by at most \fateKRangeMaxOT, and with each clone left
 out, the transfer reproduced the authors' labels with accuracy \ltAccOne, \ltAccTwo{} and
 \ltAccThree{} (balanced accuracy \ltBaccOne, \ltBaccTwo{} and \ltBaccThree). In
-post-review analyses restricted to the authors' measured labels (Table~S11), OT was closer
+additional analyses restricted to the authors' measured labels (Table~S11), OT was closer
 than independent for \fateMeasNBetterOne{} of \fateMeasNClustersOne{},
 \fateMeasNBetterTwo{} of \fateMeasNClustersTwo{} and \fateMeasNBetterThree{} of
 \fateMeasNClustersThree{} clusters. Paired clone-bootstrap intervals (Table~S18) separate
@@ -754,7 +754,7 @@ true-lineage constant. Models trained on these pairs beat their own constant by
 true-lineage models (\rqTwoThreeTrueMin--\rqTwoThreeTrueMax; Table~\ref{tab:rq2}). This contrast is descriptive
 and was not pre-specified. Of the \rqTwoNComparisons{} pre-specified
 comparisons, the only other non-equivalent one is \rqTwoNEOtherDesc{}
-($+$\rqTwoNEOtherPct\%). A post-review comparison of target designs (Table~S17) traced the
+($+$\rqTwoNEOtherPct\%). An additional comparison of target designs (Table~S17) traced the
 III$\to$IV gains to background targets. Only \fgShareOne\%, \fgShareTwo\% and
 \fgShareThree\% of the OT target mass fell on later cells of training clones. Restricted to
 those cells, the gain disappeared: for Ridge with (Pg, D), \tdThreeSampOTPct\% became
@@ -770,7 +770,7 @@ In the sensitivity set the true-lineage gains were
 \rqTwoSensSameNonEquiv{} (Table~S2). As pre-stated, true and OT pairs beat the constant
 and independent pairs did not, but only by gains smaller than the margin.
 
-\textbf{Post-review additions:} To separate the state from the coupling, we reran RQ2 with the
+\textbf{Additional analyses:} To separate the state from the coupling, we reran RQ2 with the
 early cell's 30-PC representation as input, refitted per split on training cells, keeping
 the splits, cells and training targets (Table~S6). With true lineage at II$\to$III, every
 learned model improved beyond the margin, by \pcTrueTwoDeltaMin--\pcTrueTwoDeltaMax{} MAE
@@ -831,7 +831,7 @@ fate-bias axis, an LDA fitted on training clones, added only
 sensitivity set, (Pg, D) reached \rqThreeSensAUCPgDOne, \rqThreeSensAUCPgDTwo{} and
 \rqThreeSensAUCPgDThree{} and 30-PC reached \rqThreeSensAUCPCOne, \rqThreeSensAUCPCTwo{}
 and \rqThreeSensAUCPCThree. Marker states were again lower in \rqThreeSensMarkerNSig{} of
-\rqThreeMarkerN{} comparisons (Table~S3). In a post-review leave-one-replicate-out analysis
+\rqThreeMarkerN{} comparisons (Table~S3). In an additional leave-one-replicate-out analysis
 (Table~S8), 30-PC and the fate-bias axis each exceeded (Pg, D) in all \loroNFolds{}
 held-out replicates (mean macro-AUROC for (Pg, D)
 \loroPgDOne, \loroPgDTwo{} and \loroPgDThree; for 30-PC \loroPCOne, \loroPCTwo{} and
@@ -886,13 +886,13 @@ thus indistinguishable from random pairing. The correlation between estimated an
 per-cell effects stayed at \rqFourROneMin--\rqFourROneMax{} even at $m=1$, because each
 treated cell carries its own effect and a random partner adds noise but no bias. As
 expected, the mean effect was robust to mismatch and the per-cell effect degraded steadily.
-With nonlinear, multi-axis or reversed effects (post-review; Table~S12) the RMSE at the
+With nonlinear, multi-axis or reversed effects (additional analysis; Table~S12) the RMSE at the
 measured rates was unchanged (\effRMSEMin--\effRMSEMax), as (\ref{eq:rq4}) implies for an
 additive effect. A sparse effect over 20 genes raised it to
 \effSparseRMSEMin--\effSparseRMSEMax.
 
 The scalar model, however, treats every wrong partner as a random cell, whereas OT and kNN
-choose partners that are close in expression. In the post-review simulation with
+choose partners that are close in expression. In the additional simulation with
 structured partners (Fig.~\ref{fig:rq4}b, Table~S16), the per-cell RMSE for the linear
 effect was \strOTSampRMSE{} with a partner sampled from the OT row and \strOTBaryRMSE{} with
 the barycentric partner, against \strRandRMSE{} with a random partner. kNN partners did as
@@ -912,7 +912,7 @@ cells, linear effect). (a) Scalar model: a fraction $m$ of treated cells is pair
 random control. RMSE of the estimated per-cell effect (100 seeds per point, bands: 95\%
 intervals). Stars: mismatch rates measured in RQ1 for the fixed OT coupling (1 $-$
 own-clone mass), all within \rqFourMeasGap{} of $m=1$. (b) Structured partners
-(post-review): each treated cell is paired with a control from the other half of the cells,
+(additional analysis): each treated cell is paired with a control from the other half of the cells,
 chosen at random, sampled from its kNN or OT row, or as the row average (avg., bary.).
 \strSeeds{} seeds, bars: 95\% intervals.}
 \label{fig:rq4}

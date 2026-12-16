@@ -1,4 +1,4 @@
-git_commit afe8878748105a98b03f0f87c341b859df069df6
+git_commit f6e1601b747e21dd3e637692768dbe1bc2dfb38c
 plan: ANALYSIS_PLAN.md approved at 65cd70d (amendments A1-A6; A3, A4 = post-review additions; A5, A6 = compute reductions for A4)
 python 3.11.9 pandas 2.3.3 numpy 2.4.6 matplotlib 3.11.2
 environment: Windows (VS Code session)
