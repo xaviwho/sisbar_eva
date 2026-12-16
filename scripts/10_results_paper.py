@@ -1016,7 +1016,7 @@ def fig6(g, est):
 
 # ============================================================ post-review (amendment A3)
 # Exploratory additions made after peer review; settings fixed in ANALYSIS_PLAN.md A3
-# (2026-11-17) before any was run. Main text cites them as post-review additions; full
+# (2026-11-17) before any was run. Main text cites them as additional analyses; full
 # results go to supplementary Tables S6-S13.
 LEARNED = ["Ridge", "RandomForest", "Transformer"]
 MLAB = {"ConstMedian": "Const.\\ median", "ConstMean": "Const.\\ mean", "Ridge": "Ridge",
@@ -1081,7 +1081,7 @@ def post_review():
         rows.append(r"\addlinespace")
     write_table("tab_s6_rq2_pc", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: RQ2 with a 30-PC input (primary set, 20 splits). Splits,
+\caption{{Additional analysis: RQ2 with a 30-PC input (primary set, 20 splits). Splits,
 sampled cells and training targets are those of the main analysis; only the input changes.
 $\Delta$ = MAE(30-PC) $-$ MAE((Pg, D)), mean over splits with 95\% split-stability interval;
 \%: as a percentage of the constant-median MAE. Last column: 30-PC model minus constant
@@ -1117,7 +1117,7 @@ Transition & Pairs & Model & MAE (Pg, D) & MAE 30-PC & $\Delta$ [95\% interval] 
         rows.append(r"\addlinespace")
     write_table("tab_s7_rq2_inductive", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: inductive OT training pairs (primary set, splits 0--{int(tr.n_seeds.max()) - 1}).
+\caption{{Additional analysis: inductive OT training pairs (primary set, splits 0--{int(tr.n_seeds.max()) - 1}).
 Gene selection, PCA, cost scale and OT plan are refitted per split without validation and
 test clones; validation cells are projected and their rows use the fitted later-cell
 potential. $\Delta$ = inductive $-$ transductive MAE for the same model and splits, with 95\%
@@ -1169,7 +1169,7 @@ Transition & Model & MAE inductive & MAE transductive & $\Delta$ [95\% interval]
         rows2.append(r"\addlinespace")
     write_table("tab_s8_loro", rf"""\begin{{table}}[!t]
 \centering
-\caption{{Post-review addition: leave-one-replicate-out RQ3 (primary set; descriptive).
+\caption{{Additional analysis: leave-one-replicate-out RQ3 (primary set; descriptive).
 Train on two replicates, test on the third; mean [min, max] over the three held-out
 replicates.}}
 \label{{tab:s8}}
@@ -1186,7 +1186,7 @@ Transition & Representation & Macro-AUROC & Balanced accuracy \\
 
 \begin{{table}}[!t]
 \centering
-\caption{{Post-review addition: leave-one-replicate-out RQ2 (primary set, (Pg, D) input;
+\caption{{Additional analysis: leave-one-replicate-out RQ2 (primary set, (Pg, D) input;
 descriptive). Model minus constant median trained on the same pairs, as \% of the
 constant-median MAE, for held-out replicates 1, 2 and 3.}}
 \label{{tab:s9}}
@@ -1222,7 +1222,7 @@ Transition & Pairs & Model & Rep.~1 & Rep.~2 & Rep.~3 \\
         rows.append(r"\addlinespace")
     write_table("tab_s10_rq2_draws", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: repeated training-target draws (primary set; 20 splits
+\caption{{Additional analysis: repeated training-target draws (primary set; 20 splits
 $\times$ {int(d.n_draws.max())} draws; (Pg, D) input). $\Delta$ = model minus constant median,
 mean over splits and draws, with 95\% interval; \%: of the constant-median MAE. Within-split
 share: fraction of the variance of $\Delta$ due to the target draw. Last column: share of
@@ -1284,7 +1284,7 @@ Transition & Pairs & Model & $\Delta$ [95\% interval] & $\Delta$ (\%) & Within-s
         rows.append(r"\addlinespace")
     write_table("tab_s11_fate_labels", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: fate agreement (TVD, lower is better) with all later cells
+\caption{{Additional analysis: fate agreement (TVD, lower is better) with all later cells
 (authors' labels plus $k=15$ transferred labels; as in the main text) and with the authors'
 measured labels only (predicted distribution renormalised over measured cells). OT: balanced,
 $\varepsilon=0.05$. Transferred mass: share of the cluster's OT mass on cells with transferred
@@ -1334,7 +1334,7 @@ Transition & Early cluster & OT & Indep. & OT & Indep. & Transferred mass (\%) &
         rows.append(" & ".join(cells) + r" \\")
     write_table("tab_s12_rq4_effects", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: RQ4 with other effect shapes (II$\to$III stage-III cells, 100
+\caption{{Additional analysis: RQ4 with other effect shapes (II$\to$III stage-III cells, 100
 seeds). Nonlinear: $e_i=0.5+0.25(\tilde z_i^2-1)/\sqrt2$; multi-axis: mean of the first three
 standardised PCs, scaled by $1/\sqrt3$; reversed: $e_i=-0.5+0.25\tilde z_i$; sparse: linear
 effect on 20 of the 200 genes, estimated over those 20. Per-cell RMSE at $m=0.5$ / $m=1$ by
@@ -1380,7 +1380,7 @@ Effect & Rep.~1 & Rep.~2 & Rep.~3 & RMSE & $r$ \\
         rows.append(r"\addlinespace")
     write_table("tab_s13_single_barcode", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: RQ1 restricted to clones marked by a single viral barcode
+\caption{{Additional analysis: RQ1 restricted to clones marked by a single viral barcode
 (primary set, forward, pooled over replicates; clone-weighted means with 95\% clone-bootstrap
 CIs). Cells of cross-stage clones carrying more than one barcode: {M['sbPctMultiOne']}\%,
 {M['sbPctMultiTwo']}\% and {M['sbPctMultiThree']}\% for the three transitions.}}
@@ -1400,7 +1400,7 @@ Transition & Coupling & Clones & $n$ & AUROC & Enrichment & Top-10 (\%) \\
 # ============================================================ second review round (A4, A5, A6)
 # Exploratory additions after the second review; settings fixed in ANALYSIS_PLAN.md A4
 # (2026-11-18), with compute reductions A5 (A4.2) and A6 (A4.1(b)) written before those runs.
-# Main text cites them as post-review additions; full results in Tables S14-S22.
+# Main text cites them as additional analyses; full results in Tables S14-S22.
 INPUTS += [R / p for p in (
     "18_fate_unc/label_transfer_accuracy.csv", "18_fate_unc/paired_tvd.csv",
     "19_rq1_baselines/summary.csv", "20_partner_error/summary.csv",
@@ -1467,7 +1467,7 @@ def second_review():
         rows.append(r"\addlinespace")
     write_table("tab_s14_baselines", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: proximity baselines (primary set, forward, pooled over
+\caption{{Additional analysis: proximity baselines (primary set, forward, pooled over
 replicates; clone-bootstrap 95\% CIs). OT: $\varepsilon=0.05$. Gaussian kernel: row-normalised
 $\exp(-C_{{ij}}/\varepsilon)$, $\varepsilon=0.05$; its AUROC and AP are identical for
 $\varepsilon\in\{{0.01,0.05,0.1\}}$ because it ranks by distance alone. MNN: uniform over mutual
@@ -1506,7 +1506,7 @@ Transition & Coupling & AUROC & AP ratio & Enrichment & $n_{{\mathrm{{eff}}}}$ &
         rows.append(r"\addlinespace")
     write_table("tab_s15_partner_error", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: lineage-grounded partner error (primary set, RQ1 30-PC space).
+\caption{{Additional analysis: lineage-grounded partner error (primary set, RQ1 30-PC space).
 $D(i)=\sum_j w_{{ij}}\,\overline{{\|\mathbf{{z}}_j-\mathbf{{z}}_s\|^2}}$, averaged over the
 sisters $s$ of $i$; $R=(D-D_{{\mathrm{{sis}}}})/(D_{{\mathrm{{indep}}}}-D_{{\mathrm{{sis}}}})$, where
 $D_{{\mathrm{{sis}}}}$ is the distance between two sisters of the same clone (0: partners as close
@@ -1557,7 +1557,7 @@ Transition & Replicate & Clones & OT balanced & OT unbalanced & kNN ($k=10$) \\
     r1 = s[s.effect == "linear"].groupby("rep").first()
     write_table("tab_s16_rq4_structured", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: RQ4 with structured partners (II$\to$III stage-III cells; per
+\caption{{Additional analysis: RQ4 with structured partners (II$\to$III stage-III cells; per
 seed, a random control half and a treated half, each capped at 4{{,}}000 cells; {M['strSeeds']}
 seeds; 95\% intervals over seeds). Treated cells carry the RQ4 effect of the main text; partners are
 drawn from the control half: a random cell, a cell sampled from the kNN ($k=10$) or OT
@@ -1631,7 +1631,7 @@ Effect & Partner & RMSE & $r$ & RMSE & $r$ & RMSE & $r$ \\
             rows.append(r"\addlinespace")
     write_table("tab_s17_rq2_targets", rf"""\begin{{table*}}[p]
 \centering
-\caption{{Post-review addition: RQ2 training-target designs (primary set, 20 splits). Sampled:
+\caption{{Additional analysis: RQ2 training-target designs (primary set, 20 splits). Sampled:
 one target drawn from the coupling row restricted to $\mathcal{{A}}$ (training-clone and
 background later cells), as in the main analysis; expected: the row-weighted mean target;
 training clones: $\mathcal{{A}}$ restricted to later cells of training clones. Sampled designs:
@@ -1698,7 +1698,7 @@ Transition & Input & Pairs & Target design & Ridge & Random forest & Ridge & RF 
     acc = "; ".join(f"{TLAB[t]} {M['ltAcc' + TN[t]]} ({M['ltBacc' + TN[t]]})" for t in TR)
     write_table("tab_s18_fate_paired", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: paired fate-agreement differences (primary set, pooled over
+\caption{{Additional analysis: paired fate-agreement differences (primary set, pooled over
 replicates). $\Delta$TVD = TVD(OT) $-$ TVD(reference) for the same clones, with 95\% paired
 clone-bootstrap intervals (negative: OT closer to the clonal fates); all labels (authors' plus
 $k=15$ transferred) and measured labels only. Clones in parentheses. Leave-one-clone-out
@@ -1752,7 +1752,7 @@ Transition & Early cluster & All labels & Measured & All labels & Measured \\
         rows.append(r"\addlinespace")
     write_table("tab_s19_generality", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: coupling recovery in other expression spaces and with
+\caption{{Additional analysis: coupling recovery in other expression spaces and with
 growth-informed OT (primary set, forward, pooled; clone-bootstrap 95\% CIs). OT: $\varepsilon=0.05$;
 kNN: $k=10$. Growth-informed OT uses the RQ1 space with row marginal $a_i\propto\exp(\lambda
 \tilde g_i)$, $\tilde g_i$ the standardised mean expression of the S-phase and G2/M genes
@@ -1825,7 +1825,7 @@ Transition & Space & Coupling & AUROC & Enrichment & $R$ \\
     nfg = ls.groupby("transition")[["n_early_fg", "n_later_fg"]].agg(["min", "max"])
     write_table("tab_s20_larry", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: second lineage dataset, LARRY in vitro haematopoiesis
+\caption{{Additional analysis: second lineage dataset, LARRY in vitro haematopoiesis
 \cite{{Weinreb_2020}} (GEO GSE140802). Per transition, three pools, each a subsample of whole
 cross-stage clones (at most 6{{,}}000 foreground cells per time point) plus background cells
 (8{{,}}000 cells per time point); pools are clone subsamples, not biological replicates. At day
@@ -1885,7 +1885,7 @@ Transition & Early cell type (clones) & OT & kNN & Independent \\
         rows2.append(r"\addlinespace")
     write_table("tab_s21_cellrank", rf"""\begin{{table*}}[!t]
 \centering
-\caption{{Post-review addition: CellRank~2~\cite{{Weiler_2024}} fate probabilities (real-time
+\caption{{Additional analysis: CellRank~2~\cite{{Weiler_2024}} fate probabilities (real-time
 kernel from the balanced OT plan, $\varepsilon=0.05$, with within-stage connectivity kernels,
 weight 0.2; terminal states = later fate classes). Top: fate agreement (TVD, lower is better;
 clones in parentheses). Bottom: as an RQ3 fate predictor on the test clones of the 20 splits
