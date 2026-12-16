@@ -957,7 +957,7 @@ lineage, (\ref{eq:pe}) places OT partners about halfway to random at the first t
 transitions and at random distance at III$\to$IV, so per-cell responses read off OT-paired
 cells should be checked with such a distance, not judged from a mismatch rate.
 
-\emph{Marker states are a bottleneck.} The two-score state carries fate information
+\textbf{Marker states are a bottleneck:} The two-score state carries fate information
 (macro-AUROC \rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT), but the transcriptome carries more
 (30-PC: \rqThreeAUCPCMinT--\rqThreeAUCPCMaxT), and replacing the pluripotency panel changed
 little, so the limit is the dimensionality of the summary, not the choice of genes. RQ2
@@ -969,7 +969,7 @@ explains why OT pairs forecast as well as true pairs with (Pg, D): when the stat
 a coupling that is right about populations is good enough, and only with the richer input
 did true pairs pull ahead. A larger model did not help.
 
-\emph{Evaluation practice.} Several results concern how such evaluations should be run.
+\textbf{Evaluation practice:} Several results concern how such evaluations should be run.
 AUROC and own-clone mass can disagree for sparse couplings, absolute mass depends on the
 size of the candidate pool, inferred training targets can be mostly cells outside the
 lineage-covered set, and a mismatch rate is not a partner distance.
