@@ -82,9 +82,7 @@ how a cell will change must first decide which later cells an earlier cell becom
 Entropic optimal transport (OT) has become a standard way to make that decision~\cite{yachimura2023scegot}. It couples
 cells at consecutive time points by transcriptional similarity under mass
 constraints~\cite{Cuturi_2013,Schiebinger_2019,Chizat_2018}, and the resulting pairs are
-then used to fit trajectory, forecasting and perturbation-response models. Many such
-models also compress a cell into a few marker-based scores, for example, a progenitor score
-and a dopaminergic score, and treat that low-dimensional state as what determines fate.
+then used to fit trajectory, forecasting and perturbation-response models. Low-dimensional marker scores are one such representation: in our earlier work, we used progenitor and dopaminergic scores to forecast differentiation across stages~\cite{Kanu_ICUFN2026}. A complementary approach, Deep Lineage, uses matched lineage-tracing and time-series single-cell RNA sequencing to predict early fate biases and later expression profiles within clones~\cite{sadria2024deep}.
 
 This workflow rests on two assumptions: that an inferred coupling links a cell to its true
 descendants, and that a marker state captures the information that decides its fate. Neither of these assumptions is usually tested, because snapshot data contain no ground
