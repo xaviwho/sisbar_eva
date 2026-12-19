@@ -6,9 +6,9 @@
 \documentclass[10pt,journal,compsoc]{IEEEtran}
 
 \ifCLASSOPTIONcompsoc
-  \usepackage[nocompress]{cite}
+\usepackage[nocompress]{cite}
 \else
-  \usepackage{cite}
+\usepackage{cite}
 \fi
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -27,50 +27,45 @@
 \title{Evaluating Optimal-Transport Couplings and Marker States Against Clonal Lineage}
 
 \author{Victor~Ikenna~Kanu,~\IEEEmembership{Member,~IEEE},
-        Calista~Chioma~Kanu, 
-        Williams~Paul~Nwadiugwu,~\IEEEmembership{Senior~Member,~IEEE},
-        and~Dong-Seong~Kim,~\IEEEmembership{Senior~Member,~IEEE}%
-\IEEEcompsocitemizethanks{\IEEEcompsocthanksitem V.~I.~Kanu and D.-S.~Kim are with the
-Network Systems Lab, Kumoh National Institute of Technology, Gumi, South Korea.\protect\\
-E-mail: dskim@kumoh.ac.kr
-\IEEEcompsocthanksitem C.~C.~Kanu is with the Department of Pharmacology, College of Medicine, University of Lagos, Yaba, Lagos, Nigeria.
-\IEEEcompsocthanksitem W.~P.~Nwadiugwu is with the Bharti School of
-Engineering and the Department of Biochemistry, Laurentian University, Sudbury,
-ON P3E~2C6, Canada.}}
+  Calista~Chioma~Kanu,
+  Williams~Paul~Nwadiugwu,~\IEEEmembership{Senior~Member,~IEEE},
+  and~Dong-Seong~Kim,~\IEEEmembership{Senior~Member,~IEEE}%
+  \IEEEcompsocitemizethanks{\IEEEcompsocthanksitem V.~I.~Kanu and D.-S.~Kim are with the
+    Network Systems Lab, Kumoh National Institute of Technology, Gumi, South Korea.\protect\\
+    E-mail: dskim@kumoh.ac.kr
+    \IEEEcompsocthanksitem C.~C.~Kanu is with the Department of Pharmacology, College of Medicine, University of Lagos, Yaba, Lagos, Nigeria.
+    \IEEEcompsocthanksitem W.~P.~Nwadiugwu is with the Bharti School of Engineering and the Department of Biochemistry, Laurentian University, Sudbury,
+    ON P3E~2C6, Canada.}}
 
 \markboth{IEEE/ACM Transactions on Computational Biology and Bioinformatics}%
 {Kanu \MakeLowercase{\textit{et al.}}: Evaluating Couplings and Marker States Against Clonal Lineage}
 
 \IEEEtitleabstractindextext{%
-\begin{abstract}
-Models of cell differentiation built from single-cell snapshots assume that inferred
-couplings, usually from optimal transport (OT), link cells to their descendants, and that
-low-dimensional marker states capture cell fate. We test both against measured clonal
-lineage, using sister cells that share an ancestor three to four divisions back as the
-ground truth. In split-barcoding data spanning three transitions of human neural
-differentiation, entropic OT ranked a cell's
-sisters above chance (AUROC \rqOneAUROCMinT--\rqOneAUROCMaxT) and recovered the clonal
-fate composition of \fateNBetterAll{} of \fateNClustersAll{} early clusters. Yet at most \rqOneMassPctMaxT\% of a
-cell's transported mass reached its sisters. Its partners lay about halfway between a
-sister and a random cell at two transitions and as far as a random cell at the third,
-similar to nearest-neighbour partners. In haematopoietic lineage-tracing
-data the same protocol found stronger recovery (AUROC \larryAUROCA--\larryAUROCB), so the
-gap depends on the system. With exact sister pairs, forecasts of a two-score marker state
-beat a constant baseline by only \rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error,
-inside an equivalence margin fixed in advance. A transcriptomic input exceeded the margin
-at one of three transitions. Marker states predicted clonal fate above chance (macro-AUROC
-\rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT) but below a transcriptomic representation
-(\rqThreeAUCPCMinT--\rqThreeAUCPCMaxT). In a perturbation simulation, random wrong partners
-made per-cell effect estimates as poor as random pairing, whereas partners chosen by OT kept
-the error low (RMSE \strOTSampRMSE{} vs.\ \strRandRMSE): partner distance in state, not
-lineage agreement, sets the cost. We provide a pre-specified protocol with clone-level
-splits, public code and an evaluation checklist.
-\end{abstract}
+  \begin{abstract}
+    Models of cell differentiation built from single-cell snapshots assume that inferred couplings, usually from optimal transport (OT), link cells to their descendants, and that low-dimensional marker states capture cell fate. We test both against measured clonal lineage, using sister cells that share an ancestor three to four divisions back as the ground truth. In split-barcoding data spanning three transitions of human neural
+    differentiation, entropic OT ranked a cell's
+    sisters above chance (AUROC \rqOneAUROCMinT--\rqOneAUROCMaxT) and recovered the clonal
+    fate composition of \fateNBetterAll{} of \fateNClustersAll{} early clusters. Yet at most \rqOneMassPctMaxT\% of a
+    cell's transported mass reached its sisters. Its partners lay about halfway between a
+    sister and a random cell at two transitions and as far as a random cell at the third,
+    similar to nearest-neighbour partners. In haematopoietic lineage-tracing
+    data the same protocol found stronger recovery (AUROC \larryAUROCA--\larryAUROCB), so the
+    gap depends on the system. With exact sister pairs, forecasts of a two-score marker state
+    beat a constant baseline by only \rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error,
+    inside an equivalence margin fixed in advance. A transcriptomic input exceeded the margin
+    at one of three transitions. Marker states predicted clonal fate above chance (macro-AUROC
+    \rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT) but below a transcriptomic representation
+    (\rqThreeAUCPCMinT--\rqThreeAUCPCMaxT). In a perturbation simulation, random wrong partners
+    made per-cell effect estimates as poor as random pairing, whereas partners chosen by OT kept
+    the error low (RMSE \strOTSampRMSE{} vs.\ \strRandRMSE): partner distance in state, not
+    lineage agreement, sets the cost. We provide a pre-specified protocol with clone-level
+    splits, public code and an evaluation checklist.
+  \end{abstract}
 
-\begin{IEEEkeywords}
-Benchmark testing, cell fate prediction, lineage tracing, neural differentiation, optimal
-transport, single-cell RNA sequencing.
-\end{IEEEkeywords}}
+  \begin{IEEEkeywords}
+    Benchmark testing, cell fate prediction, lineage tracing, neural differentiation, optimal
+    transport, single-cell RNA sequencing.
+  \end{IEEEkeywords}}
 
 \maketitle
 \IEEEdisplaynontitleabstractindextext
@@ -103,44 +98,44 @@ transition. Lineage tracing supplies the missing ground truth. Three such experi
 day~\dayFour{}, with three replicates each. This lets us measure, not assume, how well
 couplings and marker states reflect lineage. We ask four questions:
 \begin{itemize}
-\item RQ1: how much of a cell's OT mass reaches its own clone;
-\item RQ2: whether state forecasts improve when trained on true rather than inferred pairs;
-\item RQ3: whether a cell's marker state predicts its clone's later fate;
-\item RQ4: what the measured pairing error costs a perturbation model.
+  \item RQ1: how much of a cell's OT mass reaches its own clone;
+  \item RQ2: whether state forecasts improve when trained on true rather than inferred pairs;
+  \item RQ3: whether a cell's marker state predicts its clone's later fate;
+  \item RQ4: what the measured pairing error costs a perturbation model.
 \end{itemize}
 
 Our contributions are as follows.
 \begin{enumerate}
-\item A pre-specified, lineage-grounded protocol for evaluating cell-to-cell couplings across three transitions of human neural differentiation, comparing balanced and unbalanced OT with kNN and independent baselines against barcode-defined sister links.
-\item A lineage-grounded evaluation of marker-state forecasting and fate prediction, comparing forecasts trained on true sister pairs with those trained on inferred pairs and assessing marker-based features against a transcriptomic representation.
-\item A simulation-based evaluation of how pairing error affects perturbation-effect estimates, comparing OT- and nearest-neighbour-selected partners with random mismatches.
-\item A reproducible evaluation workflow with clone-level splits, training-only representation fitting, a time-stamped analysis plan, and a checklist for assessing couplings and marker states against lineage.
+  \item A pre-specified, lineage-grounded protocol for evaluating cell-to-cell couplings across three transitions of human neural differentiation, comparing balanced and unbalanced OT with kNN and independent baselines against barcode-defined sister links.
+  \item A lineage-grounded evaluation of marker-state forecasting and fate prediction, comparing forecasts trained on true sister pairs with those trained on inferred pairs and assessing marker-based features against a transcriptomic representation.
+  \item A simulation-based evaluation of how pairing error affects perturbation-effect estimates, comparing OT- and nearest-neighbour-selected partners with random mismatches.
+  \item A reproducible evaluation workflow with clone-level splits, training-only representation fitting, a time-stamped analysis plan, and a checklist for assessing couplings and marker states against lineage.
 \end{enumerate}
 
 \begin{table}[!htbp]
-\centering
-\caption{Abbreviations used in this paper.}
-\label{tab:abbreviations}
-\footnotesize
-\renewcommand{\arraystretch}{1.05}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.125\columnwidth}>{\raggedright\arraybackslash}p{0.335\columnwidth}>{\raggedright\arraybackslash}p{0.12\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}@{}}
-\toprule
-Abbr. & Meaning & Abbr. & Meaning \\
-\midrule
-AUROC & Area under the receiver operating characteristic curve & OT & Optimal transport \\
-CI & Confidence interval & PC & Principal component \\
-CP10k & Counts per 10{,}000 & Pg & Progenitor panel score \\
-CV & Cross-validation & POT & Python Optimal Transport \\
-D & Dopaminergic panel score (here floor-plate/ventral-midbrain identity) & RQ & Research question \\
-GEO & Gene Expression Omnibus & RMSE & Root mean squared error \\
-HVG & Highly variable gene & RNA & Ribonucleic acid \\
-KL & Kullback--Leibler divergence & SISBAR & Single-cell split barcoding \\
-kNN & $k$-nearest neighbours & TVD & Total-variation distance \\
-LDA & Linear discriminant analysis & UMI & Unique molecular identifier \\
-MAE & Mean absolute error &  &  \\
-\bottomrule
-\end{tabular}
+  \centering
+  \caption{Abbreviations used in this paper.}
+  \label{tab:abbreviations}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.125\columnwidth}>{\raggedright\arraybackslash}p{0.335\columnwidth}>{\raggedright\arraybackslash}p{0.12\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}@{}}
+    \toprule
+    Abbr. & Meaning & Abbr. & Meaning \\
+    \midrule
+    AUROC & Area under the receiver operating characteristic curve & OT & Optimal transport \\
+    CI & Confidence interval & PC & Principal component \\
+    CP10k & Counts per 10{,}000 & Pg & Progenitor panel score \\
+    CV & Cross-validation & POT & Python Optimal Transport \\
+    D & Dopaminergic panel score (here floor-plate/ventral-midbrain identity) & RQ & Research question \\
+    GEO & Gene Expression Omnibus & RMSE & Root mean squared error \\
+    HVG & Highly variable gene & RNA & Ribonucleic acid \\
+    KL & Kullback--Leibler divergence & SISBAR & Single-cell split barcoding \\
+    kNN & $k$-nearest neighbours & TVD & Total-variation distance \\
+    LDA & Linear discriminant analysis & UMI & Unique molecular identifier \\
+    MAE & Mean absolute error &  &  \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 % Section~\ref{sec:related} reviews related work, Section~\ref{sec:methods} describes the data
@@ -194,18 +189,18 @@ They are labelled as additional analyses in the text. Fig.~\ref{fig:overview} su
 analysis flow, and Table~\ref{tab:methods} lists the settings.
 
 \begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
-\caption{Study overview. (a) Lineage ground truth: barcoded progenitors divide three to four
-times, the culture is split, and one half is profiled at stage $t$ and the other at $t{+}1$, so
-a shared barcode links sister cells across the transition, and these links are the first
-input in (b). (b) Analysis flow. Three inputs (top) feed four questions, grouped by the
-assumption they test; the chips in each box mark the inputs it uses. RQ1--RQ3 run
-independently on the same cells. The only dependency between questions is RQ1$\to$RQ4: the
-mismatch rate measured in RQ1 sets the pairing error simulated in RQ4, and nothing flows
-back. All four results feed the checklist (Table~\ref{tab:checklist}), and all share the
-protocol in the bottom strip.}
-\label{fig:overview}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_overview.pdf}
+  \caption{Study overview. (a) Lineage ground truth: barcoded progenitors divide three to four
+    times, the culture is split, and one half is profiled at stage $t$ and the other at $t{+}1$, so
+    a shared barcode links sister cells across the transition, and these links are the first
+    input in (b). (b) Analysis flow. Three inputs (top) feed four questions, grouped by the
+    assumption they test; the chips in each box mark the inputs it uses. RQ1--RQ3 run
+    independently on the same cells. The only dependency between questions is RQ1$\to$RQ4: the
+    mismatch rate measured in RQ1 sets the pairing error simulated in RQ4, and nothing flows
+    back. All four results feed the checklist (Table~\ref{tab:checklist}), and all share the
+    protocol in the bottom strip.}
+  \label{fig:overview}
 \end{figure*}
 
 \subsection{Lineage data and ground truth}\label{sec:data}
@@ -388,13 +383,13 @@ on the same held-out \emph{true} pairs:
 \end{equation}
 The models are:
 \begin{itemize}
-\item the training median (the MAE-optimal constant);
-\item the training mean;
-\item ridge regression ($\alpha=1$);
-\item a random forest of 300 trees, with depth in $\{2,3,5,\infty\}$ and minimum leaf size
-in $\{1,5,10\}$ chosen by threefold cross-validation on MAE;
-\item the Transformer of~\cite{Kanu_TCBB}, with mean-squared-error loss and early stopping on
-validation clones.
+  \item the training median (the MAE-optimal constant);
+  \item the training mean;
+  \item ridge regression ($\alpha=1$);
+  \item a random forest of 300 trees, with depth in $\{2,3,5,\infty\}$ and minimum leaf size
+  in $\{1,5,10\}$ chosen by threefold cross-validation on MAE;
+  \item the Transformer of~\cite{Kanu_TCBB}, with mean-squared-error loss and early stopping on
+  validation clones.
 \end{itemize}
 The Transformer has 4 layers, width 128, 8 heads, feed-forward width 512, dropout 0.1, and
 is trained with Adam at learning rate $10^{-3}$. Its input is a single token, and attention
@@ -410,11 +405,11 @@ y_c=\operatorname*{arg\,max}_{k}\,\bigl|\{\,j: c(j)=c,\ \ell_j=k\,\}\bigr| .
 Ties are broken alphabetically by cluster name. Fates with fewer than 30 clones in a
 transition are pooled as ``other''. An early cell is represented in four ways:
 \begin{itemize}
-\item (P, D), the original state of~\cite{Kanu_ICUFN2026,Kanu_TCBB}, with pluripotency panel
-P = \{POU5F1, NANOG, SOX2, UTF1, TDGF1\};
-\item (Pg, D);
-\item 30-PC, with gene selection, scaling and PCA refitted on training cells;
-\item a supervised, lineage-derived fate-bias axis.
+  \item (P, D), the original state of~\cite{Kanu_ICUFN2026,Kanu_TCBB}, with pluripotency panel
+  P = \{POU5F1, NANOG, SOX2, UTF1, TDGF1\};
+  \item (Pg, D);
+  \item 30-PC, with gene selection, scaling and PCA refitted on training cells;
+  \item a supervised, lineage-derived fate-bias axis.
 \end{itemize}
 The fate-bias axis is the linear discriminant projection of the 30-PC representation onto
 $K{-}1$ dimensions, $\mathbf{h}_i=\mathbf{W}^{\top}\mathbf{z}_i$, fitted on training
@@ -485,14 +480,14 @@ applied to a second lineage dataset, LARRY in vitro haematopoiesis~\cite{Weinreb
 three clone-subsample pools per transition (not biological replicates).
 
 \begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig2_coupling_recovery.pdf}
-\caption{Coupling recovery (RQ1, primary set, pooled over replicates, forward direction).
-(a)--(c) Clone-retrieval AUROC: later cells ranked by coupling weight, with the early cell's
-sisters as positives. (d)--(f) Own-clone mass divided by its analytic chance (log scale). Points: OT over the entropy grid. Bars: 95\% bootstrap CIs over clones.
-Dashed: kNN ($k=10$). Dotted: independent coupling, equal to chance by construction.
-$\varepsilon=0.05$ (balanced) was fixed in advance for RQ2 and RQ4.}
-\label{fig:rq1}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_coupling_recovery.pdf}
+  \caption{Coupling recovery (RQ1, primary set, pooled over replicates, forward direction).
+    (a)--(c) Clone-retrieval AUROC: later cells ranked by coupling weight, with the early cell's
+    sisters as positives. (d)--(f) Own-clone mass divided by its analytic chance (log scale). Points: OT over the entropy grid. Bars: 95\% bootstrap CIs over clones.
+    Dashed: kNN ($k=10$). Dotted: independent coupling, equal to chance by construction.
+    $\varepsilon=0.05$ (balanced) was fixed in advance for RQ2 and RQ4.}
+  \label{fig:rq1}
 \end{figure*}
 
 \subsection{Statistical analysis}\label{sec:stats}
@@ -533,30 +528,30 @@ intermediates (expression objects, couplings) are regenerated by the scripts. Th
 committed (commit \texttt{65cd70d}) before any analysis result existed.
 
 \begin{table}[!t]
-\centering
-\caption{Analysis settings (pre-specified, except the additional-analyses row).}
-\label{tab:methods}
-\footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
-\toprule
-Component & Setting \\
-\midrule
-Cell sets & Primary ($\geq$1{,}000 genes, $\leq$15\% mt); sensitivity: also without doublet-flagged cells \\
-Expression space & CP10k, $\log(1{+}x)$; 2{,}000 HVGs (Seurat v3, batch = library); scaled, clip 10; 30 PCs \\
-Pool & Per transition $\times$ replicate; background $\leq$8{,}000 per stage \\
-Couplings & Entropic OT, balanced and unbalanced ($\tau=0.9$), $\varepsilon\in\{0.005,0.01,0.05,0.1\}$; kNN ($k=10$); independent \\
-Fixed coupling & Balanced OT, $\varepsilon=0.05$ (RQ2, RQ4) \\
-RQ1 metrics & Own-clone mass / chance; AUROC (ties $=\frac12$); top-$k$, $k\in\{1,5,10\}$; fate TVD ($\geq$20 clones) \\
-RQ2 & State (Pg, D); split 70/15/15 by clone; one pair per clone; training pairs true / OT / independent; tested on true pairs \\
-RQ2 models & Const.\ median, const.\ mean, ridge ($\alpha=1$), random forest (CV), Transformer \\
-RQ3 & Fate = majority later cluster ($\geq$30 clones); (P, D), (Pg, D), 30-PC, LDA axis; multinomial LR ($C=1$) \\
-RQ4 & II$\to$III stage-III cells; 200 genes; $e_i=0.5+0.25\tilde{z}_i$; $m\in\{0,\dots,1\}$ + RQ1 rates; 100 seeds \\
-Statistics & 20 clone-level splits; paired bootstrap 95\% CI; Wilcoxon + Holm; $d_z$; $\delta=0.01$ MAE \\
-Uncertainty (RQ1) & 1{,}000 bootstrap resamples of clones \\
-Additional & Partner error; proximity baselines; structured partners; target designs; other spaces, growth prior; LARRY; CellRank~2 (Section~\ref{sec:m_post}) \\
-\bottomrule
-\end{tabular}
+  \centering
+  \caption{Analysis settings (pre-specified, except the additional-analyses row).}
+  \label{tab:methods}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+    \toprule
+    Component & Setting \\
+    \midrule
+    Cell sets & Primary ($\geq$1{,}000 genes, $\leq$15\% mt); sensitivity: also without doublet-flagged cells \\
+    Expression space & CP10k, $\log(1{+}x)$; 2{,}000 HVGs (Seurat v3, batch = library); scaled, clip 10; 30 PCs \\
+    Pool & Per transition $\times$ replicate; background $\leq$8{,}000 per stage \\
+    Couplings & Entropic OT, balanced and unbalanced ($\tau=0.9$), $\varepsilon\in\{0.005,0.01,0.05,0.1\}$; kNN ($k=10$); independent \\
+    Fixed coupling & Balanced OT, $\varepsilon=0.05$ (RQ2, RQ4) \\
+    RQ1 metrics & Own-clone mass / chance; AUROC (ties $=\frac12$); top-$k$, $k\in\{1,5,10\}$; fate TVD ($\geq$20 clones) \\
+    RQ2 & State (Pg, D); split 70/15/15 by clone; one pair per clone; training pairs true / OT / independent; tested on true pairs \\
+    RQ2 models & Const.\ median, const.\ mean, ridge ($\alpha=1$), random forest (CV), Transformer \\
+    RQ3 & Fate = majority later cluster ($\geq$30 clones); (P, D), (Pg, D), 30-PC, LDA axis; multinomial LR ($C=1$) \\
+    RQ4 & II$\to$III stage-III cells; 200 genes; $e_i=0.5+0.25\tilde{z}_i$; $m\in\{0,\dots,1\}$ + RQ1 rates; 100 seeds \\
+    Statistics & 20 clone-level splits; paired bootstrap 95\% CI; Wilcoxon + Holm; $d_z$; $\delta=0.01$ MAE \\
+    Uncertainty (RQ1) & 1{,}000 bootstrap resamples of clones \\
+    Additional & Partner error; proximity baselines; structured partners; target designs; other spaces, growth prior; LARRY; CellRank~2 (Section~\ref{sec:m_post}) \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 % ---------------------------------------------------------------------------
@@ -567,15 +562,15 @@ are in Tables~S1--S5, and the additional analyses in Tables~S6--S21 (supplementa
 material). Where an expectation stated in the analysis plan was not met, we say so.
 
 \begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig3_fate_agreement.pdf}
-\caption{Fate-level agreement (RQ1). TVD between the later-cluster distribution predicted by
-each coupling and the measured distribution of the clones' sister cells, for early clusters
-with $\geq 20$ cross-stage clones (number of clones in parentheses). Lower is better. Grey
-segments join the independent coupling to OT, so a leftward segment means OT recovers the
-clonal fates better. Bars: 95\% bootstrap CIs over clones for OT. Bold: ventral-midbrain progenitor (NPvMB) clusters, which at stage~III contain
-the dopaminergic progenitor.}
-\label{fig:fate}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_fate_agreement.pdf}
+  \caption{Fate-level agreement (RQ1). TVD between the later-cluster distribution predicted by
+    each coupling and the measured distribution of the clones' sister cells, for early clusters
+    with $\geq 20$ cross-stage clones (number of clones in parentheses). Lower is better. Grey
+    segments join the independent coupling to OT, so a leftward segment means OT recovers the
+    clonal fates better. Bars: 95\% bootstrap CIs over clones for OT. Bold: ventral-midbrain progenitor (NPvMB) clusters, which at stage~III contain
+    the dopaminergic progenitor.}
+  \label{fig:fate}
 \end{figure*}
 
 \subsection{Coupling recovery}\label{sec:rq1}
@@ -698,15 +693,15 @@ recovers sisters much better than over the longer stages of neural differentiati
 systems, however, the transport constraint improves ranking but not partner distance.
 
 \begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig4_forecasting.pdf}
-\caption{Forecasting on true lineage (RQ2, primary set). Paired difference in MAE between
-each model and the constant median trained on the same pairs (negative = model better),
-tested on held-out true sister pairs; mean over \rqTwoSeeds{} clone-level splits with
-percentile bootstrap 95\% CIs. Shaded: equivalence margin $\pm\delta$. At III$\to$IV the OT
-and independent constants are fitted to mostly background targets, so the reference itself
-is poor (Table~\ref{tab:rq2}).}
-\label{fig:rq2}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_forecasting.pdf}
+  \caption{Forecasting on true lineage (RQ2, primary set). Paired difference in MAE between
+    each model and the constant median trained on the same pairs (negative = model better),
+    tested on held-out true sister pairs; mean over \rqTwoSeeds{} clone-level splits with
+    percentile bootstrap 95\% CIs. Shaded: equivalence margin $\pm\delta$. At III$\to$IV the OT
+    and independent constants are fitted to mostly background targets, so the reference itself
+    is poor (Table~\ref{tab:rq2}).}
+  \label{fig:rq2}
 \end{figure*}
 
 \subsection{Forecasting on true lineage}\label{sec:rq2}
@@ -852,14 +847,14 @@ other NPvMB clones with AUROC \daAUCPg, \daAUCD{} and \daAUCLDA. We draw no infe
 conclusion from \daNmDA{} positives.
 
 \begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig5_state_adequacy.pdf}
-\caption{State adequacy (RQ3, primary set). Macro-AUROC for predicting a clone's later fate
-from its early sister cell, with an identical classifier for each representation. Small
-points: \rqThreeSeeds{} clone-level splits. Large markers: mean $\pm$ SD. (P, D): original
-panels~\cite{Kanu_TCBB}. (Pg, D): progenitor score replacing pluripotency. Fate-bias axis:
-LDA on 30 PCs fitted on training clones.}
-\label{fig:rq3}
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig5_state_adequacy.pdf}
+  \caption{State adequacy (RQ3, primary set). Macro-AUROC for predicting a clone's later fate
+    from its early sister cell, with an identical classifier for each representation. Small
+    points: \rqThreeSeeds{} clone-level splits. Large markers: mean $\pm$ SD. (P, D): original
+    panels~\cite{Kanu_TCBB}. (Pg, D): progenitor score replacing pluripotency. Fate-bias axis:
+    LDA on 30 PCs fitted on training clones.}
+  \label{fig:rq3}
 \end{figure}
 
 \subsection{Consequence for perturbation models}\label{sec:rq4}
@@ -905,17 +900,17 @@ varies smoothly with state. The per-cell cost of pairing is set by how far partn
 the directions the effect depends on, which a lineage mismatch rate does not measure.
 
 \begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig6_perturbation.pdf}
-\caption{Consequence of pairing error for a perturbation model (RQ4; II$\to$III later-stage
-cells, linear effect). (a) Scalar model: a fraction $m$ of treated cells is paired with a
-random control. RMSE of the estimated per-cell effect (100 seeds per point, bands: 95\%
-intervals). Stars: mismatch rates measured in RQ1 for the fixed OT coupling (1 $-$
-own-clone mass), all within \rqFourMeasGap{} of $m=1$. (b) Structured partners
-(additional analysis): each treated cell is paired with a control from the other half of the cells,
-chosen at random, sampled from its kNN or OT row, or as the row average (avg., bary.).
-\strSeeds{} seeds, bars: 95\% intervals.}
-\label{fig:rq4}
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig6_perturbation.pdf}
+  \caption{Consequence of pairing error for a perturbation model (RQ4; II$\to$III later-stage
+    cells, linear effect). (a) Scalar model: a fraction $m$ of treated cells is paired with a
+    random control. RMSE of the estimated per-cell effect (100 seeds per point, bands: 95\%
+    intervals). Stars: mismatch rates measured in RQ1 for the fixed OT coupling (1 $-$
+    own-clone mass), all within \rqFourMeasGap{} of $m=1$. (b) Structured partners
+    (additional analysis): each treated cell is paired with a control from the other half of the cells,
+    chosen at random, sampled from its kNN or OT row, or as the row average (avg., bary.).
+    \strSeeds{} seeds, bars: 95\% intervals.}
+  \label{fig:rq4}
 \end{figure}
 
 % ---------------------------------------------------------------------------
@@ -977,30 +972,30 @@ Table~\ref{tab:checklist} turns these points, and the protocol rules that preven
 here, into a checklist for evaluating inferred couplings and marker states against lineage.
 
 \begin{table}[!t]
-\centering
-\caption{Checklist for evaluating couplings and marker states against lineage.}
-\label{tab:checklist}
-\footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\columnwidth}>{\raggedright\arraybackslash}p{0.5\columnwidth}@{}}
-\toprule
-Check & Reason (this study) \\
-\midrule
-Split by clone, never by cell & Sisters share state, so cell-level splits leak the target \\
-Report own-clone mass with its analytic chance & Mass scales with pool size (Table~S4) \\
-Report AUROC (ties $=\frac12$) with mass and top-$k$ & kNN: AUROC $\approx 0.5$ despite above-chance mass (Fig.~\ref{fig:rq1}) \\
-Include proximity baselines (kNN over $k$, distance kernel) & Distance ranking explains part of OT's AUROC, and kNN partners are as close (Tables~S14, S15) \\
-Separate population- from cell-level agreement & Fate composition recovered (Fig.~\ref{fig:fate}), sisters not (Fig.~\ref{fig:rq1}) \\
-Measure partner distance, not only mismatch & Mismatch near 1, yet small effect error with OT partners (Fig.~\ref{fig:rq4}b) \\
-Score fate agreement on measured labels, with paired intervals & One III$\to$IV deficit holds only with transferred labels (Table~S18) \\
-Vary the input, not only the pairs & True pairs beat OT only with a 30-PC input (Table~S6) \\
-Restrict inferred targets to lineage-covered cells & III$\to$IV gain came from background targets (Table~S17) \\
-Repeat in a second lineage system & OT recovers sisters far better in haematopoiesis (Table~S20) \\
-Fix an equivalence margin in advance & Significant gains inside $\pm\delta$ (Fig.~\ref{fig:rq2}) \\
-Benchmark marker states against the transcriptome & (Pg, D) below 30-PC at every transition (Fig.~\ref{fig:rq3}) \\
-Fix settings before results; date every change & $\varepsilon$ and $\delta$ fixed in a time-stamped plan \\
-\bottomrule
-\end{tabular}
+  \centering
+  \caption{Checklist for evaluating couplings and marker states against lineage.}
+  \label{tab:checklist}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.45\columnwidth}>{\raggedright\arraybackslash}p{0.5\columnwidth}@{}}
+    \toprule
+    Check & Reason (this study) \\
+    \midrule
+    Split by clone, never by cell & Sisters share state, so cell-level splits leak the target \\
+    Report own-clone mass with its analytic chance & Mass scales with pool size (Table~S4) \\
+    Report AUROC (ties $=\frac12$) with mass and top-$k$ & kNN: AUROC $\approx 0.5$ despite above-chance mass (Fig.~\ref{fig:rq1}) \\
+    Include proximity baselines (kNN over $k$, distance kernel) & Distance ranking explains part of OT's AUROC, and kNN partners are as close (Tables~S14, S15) \\
+    Separate population- from cell-level agreement & Fate composition recovered (Fig.~\ref{fig:fate}), sisters not (Fig.~\ref{fig:rq1}) \\
+    Measure partner distance, not only mismatch & Mismatch near 1, yet small effect error with OT partners (Fig.~\ref{fig:rq4}b) \\
+    Score fate agreement on measured labels, with paired intervals & One III$\to$IV deficit holds only with transferred labels (Table~S18) \\
+    Vary the input, not only the pairs & True pairs beat OT only with a 30-PC input (Table~S6) \\
+    Restrict inferred targets to lineage-covered cells & III$\to$IV gain came from background targets (Table~S17) \\
+    Repeat in a second lineage system & OT recovers sisters far better in haematopoiesis (Table~S20) \\
+    Fix an equivalence margin in advance & Significant gains inside $\pm\delta$ (Fig.~\ref{fig:rq2}) \\
+    Benchmark marker states against the transcriptome & (Pg, D) below 30-PC at every transition (Fig.~\ref{fig:rq3}) \\
+    Fix settings before results; date every change & $\varepsilon$ and $\delta$ fixed in a time-stamped plan \\
+    \bottomrule
+  \end{tabular}
 \end{table}
 
 % ---------------------------------------------------------------------------
@@ -1069,9 +1064,11 @@ scripts retrieve every input file and check its SHA-256 value.
 
 % ---------------------------------------------------------------------------
 \ifCLASSOPTIONcompsoc
-  \section*{Acknowledgments}
+
+\section*{Acknowledgments}
 \else
-  \section*{Acknowledgment}
+
+\section*{Acknowledgment}
 \fi
 This work was partly supported by Innovative Human Resource Development for Local Intellectualization program through the IITP grant funded by the Korea government (MSIT) (IITP-2026-RS-2020-II201612, 33\%) and by Priority Research Centers Program through the NRF funded by the MEST (2018R1A6A1A03024003, 33\%) and by the MSIT, Korea, under the ITRC support program (IITP-2026-RS-2024-00438430, 34\%),  and the Regional Innovation System \& Education (RISE) (Regional Growth Innovation LAB) program through the Gyeongbuk RISE Center, funded by the Ministry of Education (MOE) and the Gyeongsangbuk-do, Republic of Korea (2025-rise-15-105).
 
@@ -1080,8 +1077,8 @@ This work was partly supported by Innovative Human Resource Development for Loca
 
 \vspace{-1.5cm}
 \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{pic/victorpic.jpg}}]{Victor Ikenna Kanu} received the B.Sc. degree in biochemistry from the University of Lagos, Lagos, Nigeria, in 2020, and the M.Eng. degree in ICT convergence engineering from Kumoh National Institute of Technology, Gumi, South Korea, in 2026, where he studied on a Korean Government (K-GKS) scholarship. He is currently a Researcher with the Network Systems Lab, Kumoh National Institute of Technology. His research interests include AI-driven drug discovery, structure-based virtual
-screening, digital twin modelling of stem-cell differentiation, and verifiable, blockchain-based provenance for biomedical computational
-workflows. He received the Grand Prize at the 2026 Ieum 5G+ $\times$ AI Campus Challenge from the Korean Institute of Communications and Information Sciences and the Excellent Paper Award at ICAIIC 2026. 
+  screening, digital twin modelling of stem-cell differentiation, and verifiable, blockchain-based provenance for biomedical computational
+  workflows. He received the Grand Prize at the 2026 Ieum 5G+ $\times$ AI Campus Challenge from the Korean Institute of Communications and Information Sciences and the Excellent Paper Award at ICAIIC 2026.
 \end{IEEEbiography}
 
 \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{pic/calista.jpeg}}]{Calista Chioma Kanu}received her B.Sc. degree in Pharmacology from the University of Lagos, Lagos, Nigeria, in 2026. She also completed a Diploma in Data Science at AltSchool Africa and received training in bioinformatics through the HackBio Virtual Internship Programme. Her undergraduate research investigated the effects of glimepiride on experimental rotenone-induced parkinsonism in mice, with particular emphasis on motor dysfunction and oxidative stress. Her research interests include neuropharmacology, neurodegenerative diseases, computational biology, drug repurposing, and the application of data science and artificial intelligence to biomedical research and drug discovery.
@@ -1089,10 +1086,10 @@ workflows. He received the Grand Prize at the 2026 Ieum 5G+ $\times$ AI Campus C
 
 \vspace{-1.3cm}
 \begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{pic/williams.jpeg}}]{Williams Paul Nwadiugwu} received the B.Sc. degree in computer science and applications from Bangalore University, India, in 2013, the M.Sc. degree in information technology engineering from Jain University, India, in 2015, and the Ph.D. degree in IT convergence engineering from
-Kumoh National Institute of Technology, Gumi, South Korea, in 2020, where he held a Brain Korea doctoral scholarship. From 2020 to 2022, he was a Senior Research Scientist with the ICT Convergence Research Center and an Adjunct Assistant Professor with the School of Electronic Engineering, Kumoh National Institute of Technology. He was then a
-Senior Researcher and Guest Faculty member at Toronto Metropolitan University, Toronto, ON, Canada. Since 2024, he has been an Assistant
-Professor with the Bharti School of Engineering and Computer Science, Laurentian University, Sudbury, ON, Canada, where he directs the NeXNet Research Lab. His research interests include real-time reliability in networked systems, industrial IoT, avionic and UAV networks, ultrawideband and cellular wireless communications, and deep learning
-for industrial systems. He has served as a reviewer for several IEEE Transactions journals and IEEE Access.
+  Kumoh National Institute of Technology, Gumi, South Korea, in 2020, where he held a Brain Korea doctoral scholarship. From 2020 to 2022, he was a Senior Research Scientist with the ICT Convergence Research Center and an Adjunct Assistant Professor with the School of Electronic Engineering, Kumoh National Institute of Technology. He was then a
+  Senior Researcher and Guest Faculty member at Toronto Metropolitan University, Toronto, ON, Canada. Since 2024, he has been an Assistant
+  Professor with the Bharti School of Engineering and Computer Science, Laurentian University, Sudbury, ON, Canada, where he directs the NeXNet Research Lab. His research interests include real-time reliability in networked systems, industrial IoT, avionic and UAV networks, ultrawideband and cellular wireless communications, and deep learning
+  for industrial systems. He has served as a reviewer for several IEEE Transactions journals and IEEE Access.
 \end{IEEEbiography}
 
 \vspace{-1.3cm}
