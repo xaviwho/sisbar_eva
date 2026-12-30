@@ -26,39 +26,39 @@
 
 \title{Evaluating Optimal-Transport Couplings and Marker States Against Clonal Lineage}
 
-% \author{Victor~Ikenna~Kanu,~\IEEEmembership{Member,~IEEE},
-  % Calista~Chioma~Kanu,
-  % Williams~Paul~Nwadiugwu,~\IEEEmembership{Senior~Member,~IEEE},
-  % and~Dong-Seong~Kim,~\IEEEmembership{Senior~Member,~IEEE}%
-  % \IEEEcompsocitemizethanks{\IEEEcompsocthanksitem V.~I.~Kanu and D.-S.~Kim are with the
-    % Network Systems Lab, Kumoh National Institute of Technology, Gumi, South Korea.\protect\\
-    % E-mail: dskim@kumoh.ac.kr
-    % \IEEEcompsocthanksitem C.~C.~Kanu is with the Department of Pharmacology, College of Medicine, University of Lagos, Yaba, Lagos, Nigeria.
-    % \IEEEcompsocthanksitem W.~P.~Nwadiugwu is with the Bharti School of Engineering and the Department of Biochemistry, Laurentian University, Sudbury,
-    % ON P3E~2C6, Canada.}}
+\author{Victor~Ikenna~Kanu,~\IEEEmembership{Member,~IEEE},
+  Calista~Chioma~Kanu,
+  Williams~Paul~Nwadiugwu,~\IEEEmembership{Senior~Member,~IEEE},
+  and~Dong-Seong~Kim,~\IEEEmembership{Senior~Member,~IEEE}%
+  \IEEEcompsocitemizethanks{\IEEEcompsocthanksitem V.~I.~Kanu and D.-S.~Kim are with the
+    Network Systems Lab, Kumoh National Institute of Technology, Gumi, South Korea.\protect\\
+    E-mail: dskim@kumoh.ac.kr
+    \IEEEcompsocthanksitem C.~C.~Kanu is with the Department of Pharmacology, College of Medicine, University of Lagos, Yaba, Lagos, Nigeria.
+    \IEEEcompsocthanksitem W.~P.~Nwadiugwu is with the Bharti School of Engineering and the Department of Biochemistry, Laurentian University, Sudbury,
+    ON P3E~2C6, Canada.}}
 
 \markboth{IEEE/ACM Transactions on Computational Biology and Bioinformatics}%
 {Kanu \MakeLowercase{\textit{et al.}}: Evaluating Couplings and Marker States Against Clonal Lineage}
 
 \IEEEtitleabstractindextext{%
-  % \begin{abstract}
-    % Models of cell differentiation built from single-cell snapshots assume that inferred couplings, usually from optimal transport (OT), link cells to their descendants, and that low-dimensional marker states capture cell fate. We test both against measured clonal lineage, using sister cells that share an ancestor three to four divisions back as the ground truth. In split-barcoding data spanning three transitions of human neural differentiation, entropic OT ranked a cell's
-    % sisters above chance (AUROC \rqOneAUROCMinT--\rqOneAUROCMaxT) and recovered the clonal fate composition of \fateNBetterAll{} of \fateNClustersAll{} early clusters. Yet at most \rqOneMassPctMaxT\% of a
-    % cell's transported mass reached its sisters. Its partners lay about halfway between a
-    % sister and a random cell at two transitions and as far as a random cell at the third,
-    % similar to nearest-neighbour partners. In haematopoietic lineage-tracing
-    % data the same protocol found stronger recovery (AUROC \larryAUROCA--\larryAUROCB), so the
-    % gap depends on the system. With exact sister pairs, forecasts of a two-score marker state
-    % beat a constant baseline by only \rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error,
-    % inside an equivalence margin fixed in advance. A transcriptomic input exceeded the margin
-    % at one of three transitions. Marker states predicted clonal fate above chance (macro-AUROC
-    % \rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT) but below a transcriptomic representation
-    % (\rqThreeAUCPCMinT--\rqThreeAUCPCMaxT). In a perturbation simulation, random wrong partners
-    % made per-cell effect estimates as poor as random pairing, whereas partners chosen by OT kept
-    % the error low (RMSE \strOTSampRMSE{} vs.\ \strRandRMSE): partner distance in state, not
-    % lineage agreement, sets the cost. We provide a pre-specified protocol with clone-level
-    % splits, public code and an evaluation checklist.
-  % \end{abstract}
+  \begin{abstract}
+    Models of cell differentiation built from single-cell snapshots assume that inferred couplings, usually from optimal transport (OT), link cells to their descendants, and that low-dimensional marker states capture cell fate. We test both against measured clonal lineage, using sister cells that share an ancestor three to four divisions back as the ground truth. In split-barcoding data spanning three transitions of human neural differentiation, entropic OT ranked a cell's
+    sisters above chance (AUROC \rqOneAUROCMinT--\rqOneAUROCMaxT) and recovered the clonal fate composition of \fateNBetterAll{} of \fateNClustersAll{} early clusters. Yet at most \rqOneMassPctMaxT\% of a
+    cell's transported mass reached its sisters. Its partners lay about halfway between a
+    sister and a random cell at two transitions and as far as a random cell at the third,
+    similar to nearest-neighbour partners. In haematopoietic lineage-tracing
+    data the same protocol found stronger recovery (AUROC \larryAUROCA--\larryAUROCB), so the
+    gap depends on the system. With exact sister pairs, forecasts of a two-score marker state
+    beat a constant baseline by only \rqTwoTrueGainMinPct--\rqTwoTrueGainMaxPct\% of its error,
+    inside an equivalence margin fixed in advance. A transcriptomic input exceeded the margin
+    at one of three transitions. Marker states predicted clonal fate above chance (macro-AUROC
+    \rqThreeAUCPgDMinT--\rqThreeAUCPgDMaxT) but below a transcriptomic representation
+    (\rqThreeAUCPCMinT--\rqThreeAUCPCMaxT). In a perturbation simulation, random wrong partners
+    made per-cell effect estimates as poor as random pairing, whereas partners chosen by OT kept
+    the error low (RMSE \strOTSampRMSE{} vs.\ \strRandRMSE): partner distance in state, not
+    lineage agreement, sets the cost. We provide a pre-specified protocol with clone-level
+    splits, public code and an evaluation checklist.
+  \end{abstract}
 
   \begin{IEEEkeywords}
     Benchmark testing, cell fate prediction, lineage tracing, neural differentiation, optimal
